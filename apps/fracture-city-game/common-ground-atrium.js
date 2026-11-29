@@ -4,7 +4,7 @@
 (function(){'use strict';
 function refreshFloor(chunk){const root=chunk.group?.getObjectByName('common-ground-atrium');if(!root)return;const pose=new THREE.Object3D();for(const mesh of root.children){const rows=mesh.userData?.groundRows;if(!rows)continue;rows.forEach((r,i)=>{const anchor=r.ground;const valid=!anchor||chunk.vGet(anchor.x,0,anchor.z)===anchor.id;pose.position.fromArray(r.p);pose.scale.fromArray(valid?r.s:[0,0,0]);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix)});mesh.instanceMatrix.needsUpdate=true}}
 const KEYS=new Set(['6,0','7,0','6,1','7,1','8,1','6,2','7,2']);
-const PALETTE={stone:0xc0c4b8,dark:0x233b43,bronze:0x99795a,wood:0x75604d,jade:0x587e74,light:0xffdeb0,glass:0x4d737c,paving:0x899993,pavingAlt:0x81928e,bark:0x737666};
+const PALETTE={stone:0xc0c4b8,dark:0x233b43,bronze:0x99795a,wood:0x75604d,jade:0x587e74,light:0xffdeb0,glass:0x4d737c,paving:0xc4bca9,pavingAlt:0xbdb6a5,bark:0x737666};
 const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');ctx.fillStyle='#dddcd1';ctx.fillRect(0,0,512,512);let seed=72;
 for(let i=0;i<24000;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const x=seed%512;seed=(Math.imul(seed,1664525)+1013904223)>>>0;ctx.fillStyle=i%3?'#273e4710':'#ffffff30';ctx.fillRect(x,seed%512,1,1+i%3)}
 for(let i=0;i<12;i++){ctx.strokeStyle='#52626b09';ctx.beginPath();ctx.moveTo(0,i*48);ctx.bezierCurveTo(160,i*48-18,320,i*48+32,512,i*48-3);ctx.stroke()}
@@ -24,7 +24,13 @@ Chunk.prototype.generate=function(){
  function mesh(geo,mat,x,y,z){if(!local(x,z)){geo.dispose();return null}const m=new THREE.Mesh(geo,mats[mat]);m.position.set(x,y,z);root.add(m);return m}
  function sign(x,y,z,title,sub,w=6,h=.8,rot=0){if(!local(x,z))return;const c=document.createElement('canvas');c.width=1536;c.height=Math.round(1536*h/w);const g=c.getContext('2d');g.fillStyle='#233b43';g.fillRect(0,0,c.width,c.height);g.textAlign='center';g.fillStyle='#f0eee0';let size=c.height*.44;g.font='500 '+size+'px sans-serif';while(g.measureText(title).width>c.width*.92){size--;g.font='500 '+size+'px sans-serif'}g.fillText(title,c.width/2,c.height*.49);g.fillStyle='#c4bd9b';g.font=c.height*.18+'px sans-serif';g.fillText(sub,c.width/2,c.height*.80);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.y=rot;root.add(m)}
  function tree(x,z,r=2.8){stamp(x,1,z,1,5,1,128);const t=mesh(new THREE.CylinderGeometry(.73,.85,5,12),'bark',x+.5,3.5,z+.5);if(t)t.userData.fcSupport={points:[[x,1,z]]};for(const [dx,dy,dz,scale]of [[0,0,0,1],[-1.5,-.5,.5,.7],[1.3,.5,-.5,.7]]){const c=mesh(new THREE.IcosahedronGeometry(r*scale,2),'jade',x+.5+dx,6.5+dy,z+.5+dz);if(c){c.scale.y=.7;c.userData.fcSupport={points:[[x,1,z]]}}}box(x+.5,1.04,z+.5,3,.08,3,'dark');}
- function bench(x,z,w=4){stamp(x-w/2,1,z,w,1,1,130);z+=.5;box(x,2.03,z,w+.12,.06,1.12,'wood');box(x,1.1,z,w+.12,.2,1.12,'dark');for(let i=0;i<w/.22;i++)box(x-w/2+i*.22,2.07,z,.025,.018,1.05,'bronze');box(x,2.45,z+.46,w,.8,.12,'dark');}
+ function bench(x,z,w=4){
+  stamp(x-w/2,1,z,w,2,1,B_AIR);z+=.5;
+  box(x,1.47,z,w,.12,.65,'wood');box(x,1.88,z+.3,w,.75,.1,'wood');
+  for(const xx of [x-w/2+.4,x+w/2-.4])box(xx,1.2,z,.12,.4,.55,'dark');
+  if(local(x,z))chunk.collisionAABBs.push({minX:x-w/2,maxX:x+w/2,minY:1,maxY:2.25,minZ:z-.325,maxZ:z+.35});
+ }
+
  // Additional city blocks become a level, fully walkable court. No procedural
  // towers or roadside fixtures are generated in these reserved maker chunks.
  for(let x=144;x<216;x++)for(let z=24;z<72;z++){
@@ -58,9 +64,11 @@ Chunk.prototype.generate=function(){
  // Remove pavement over water; it should be water, not a glowing blue floor.
  for(const list of batches.values())for(let i=list.length-1;i>=0;i--){const r=list[i];if(r.p[1]<1.03&&r.p[0]>196&&r.p[0]<205&&r.p[2]>30&&r.p[2]<52)list.splice(i,1)}
  for(const x of [197,204])box(x,1.025,39,.08,.03,16,'bronze');
- // A public sculpture has a visible base in the water, away from all routes.
- stamp(200,1,39,1,3,1,136);
- if(local(200,39)){const geo=new THREE.TorusKnotGeometry(2.2,.22,96,8,2,3),sculpt=mesh(geo,'bronze',200.5,5,39.5);if(sculpt){sculpt.rotation.x=.35;sculpt.name='common-ground-conversation-knot'}}
+ // A low stone spillway belongs to the reflecting pool, without blocking
+ // the view of the arcade or putting a floating sculpture over the garden.
+ stamp(200,1,39,1,3,1,B_AIR);
+ box(200.5,1.2,39.5,3,.4,1.2,'stone');
+ box(200.5,1.42,39.5,2.6,.04,.8,'glass');
  for(const z of [33,36,43,46])box(200.5,1.035,z,4.9,.015,.035,'glass');
  // Two broad routes around the reading garden lead into the new court.
  for(const x of [155,180])for(let z=40;z<60;z+=4)box(x,1.035,z,1,.025,.12,'bronze');

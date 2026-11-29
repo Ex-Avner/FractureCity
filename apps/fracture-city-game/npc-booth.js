@@ -1,4 +1,4 @@
-/* The Casting Booth: a neon kiosk on the Common Ground plaza where residents
+/* The Casting Booth: a timber-and-stone kiosk on the Common Ground plaza where residents
    make NPCs and put them in the city.
 
    Walk up to the counter and press E. Pick a role (what they do), a look
@@ -36,17 +36,16 @@ window.FCNpcUnlocks = {
 // ─── The kiosk ───────────────────────────────────────────────────────────────
 function canvasTex(w, h, paint){ const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
 const SIGN = canvasTex(1024, 256, (g, w, h) => {
- g.fillStyle = '#0c0a10'; g.fillRect(0, 0, w, h);
- g.shadowColor = '#ff2e88'; g.shadowBlur = 28; g.fillStyle = '#ff6ab0'; g.font = 'bold 120px Impact, sans-serif'; g.textAlign = 'center'; g.fillText('CASTING BOOTH', w / 2, 140);
- g.shadowColor = '#00e5ff'; g.fillStyle = '#7ff4ff'; g.font = 'bold 46px system-ui, sans-serif'; g.fillText('MAKE SOMEBODY · LET THEM LOOSE', w / 2, 214);
+ g.fillStyle = '#314744'; g.fillRect(0, 0, w, h);
+ g.fillStyle = '#eee6d3'; g.font = '500 100px Georgia, serif'; g.textAlign = 'center'; g.fillText('Casting Studio', w / 2, 157);
 });
 const MURAL = canvasTex(1024, 512, (g, w, h) => {
- g.fillStyle = '#17121c'; g.fillRect(0, 0, w, h);
- const cols = ['#ff2e88', '#00e5ff', '#ffe500', '#39ff14', '#ff6a00', '#b388ff'];
+ g.fillStyle = '#384c49'; g.fillRect(0, 0, w, h);
+ const cols = ['#b98966', '#89aaa0', '#dbbd83', '#819172', '#a86c59', '#8b91a6'];
  for (let i = 0; i < 40; i++){ g.strokeStyle = cols[i % 6]; g.globalAlpha = .55; g.lineWidth = 6 + (i % 5) * 4; g.beginPath(); const x = (i * 97) % w, y = (i * 53) % h; g.moveTo(x, y); g.bezierCurveTo(x + 120, y - 90, x + 200, y + 140, x + 300, y + 20); g.stroke(); }
  g.globalAlpha = 1;
  //  Silhouettes of a crowd of characters, in poses.
- for (let i = 0; i < 9; i++){ const x = 60 + i * 112, y = 470; g.fillStyle = '#0c0a10'; g.beginPath(); g.arc(x, y - 250, 34, 0, 7); g.fill(); g.fillRect(x - 38, y - 214, 76, 140); g.fillRect(x - 34, y - 80, 26, 80); g.fillRect(x + 8, y - 80, 26, 80);
+ for (let i = 0; i < 9; i++){ const x = 60 + i * 112, y = 470; g.fillStyle = '#2e403d'; g.beginPath(); g.arc(x, y - 250, 34, 0, 7); g.fill(); g.fillRect(x - 38, y - 214, 76, 140); g.fillRect(x - 34, y - 80, 26, 80); g.fillRect(x + 8, y - 80, 26, 80);
   g.fillStyle = cols[i % 6]; if (i % 3 === 0){ g.beginPath(); g.moveTo(x - 12, y - 284); g.lineTo(x, y - 330); g.lineTo(x + 12, y - 284); g.fill(); } if (i % 3 === 1) g.fillRect(x + 36, y - 300, 10, 120); if (i % 3 === 2){ g.fillRect(x - 70, y - 270, 40, 60); } }
  g.fillStyle = '#f2eee8'; g.font = 'bold 64px Impact, sans-serif'; g.textAlign = 'left'; g.fillText('WHO DO YOU NEED?', 40, 86);
 });
@@ -54,15 +53,15 @@ const MURAL = canvasTex(1024, 512, (g, w, h) => {
 const POSTER = canvasTex(512, 512, (g, w, h) => {
  const cols = ['#ff2e88', '#00e5ff', '#ffe500', '#39ff14', '#e9e5dc', '#ff6a00'], words = [['NOW', 'CASTING'], ['BUSKERS', 'WANTED'], ['BRING', 'YOUR', 'CREW'], ['TALK', 'TO', 'STRANGERS'], ['NO', 'EXPERIENCE'], ['WHO', 'ARE', 'YOU?']];
  g.fillStyle = '#1d1824'; g.fillRect(0, 0, w, h);
- for (let i = 0; i < 6; i++){ const x = (i % 3) * 170 + 8, y = Math.floor(i / 3) * 256 + 10; g.save(); g.translate(x + 80, y + 118); g.rotate((i % 2 ? 1 : -1) * .06); g.fillStyle = cols[i]; g.fillRect(-78, -112, 156, 228); g.fillStyle = '#0c0a10'; g.font = 'bold 34px Impact, sans-serif'; g.textAlign = 'center'; words[i].forEach((t, j) => g.fillText(t, 0, -50 + j * 40)); g.fillRect(-60, 80, 120, 6); g.restore(); }
+ for (let i = 0; i < 6; i++){ const x = (i % 3) * 170 + 8, y = Math.floor(i / 3) * 256 + 10; g.save(); g.translate(x + 80, y + 118); g.rotate((i % 2 ? 1 : -1) * .06); g.fillStyle = cols[i]; g.fillRect(-78, -112, 156, 228); g.fillStyle = '#2e403d'; g.font = 'bold 34px Impact, sans-serif'; g.textAlign = 'center'; words[i].forEach((t, j) => g.fillText(t, 0, -50 + j * 40)); g.fillRect(-60, 80, 120, 6); g.restore(); }
 });
-const FLOOR = canvasTex(256, 256, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++){ g.fillStyle = (x + y) % 2 ? '#e9e5dc' : '#0b0b0f'; g.fillRect(x * 32, y * 32, 32, 32); } });
+const FLOOR = canvasTex(256, 256, (g) => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++){ g.fillStyle = (x + y) % 2 ? '#e9e5dc' : '#aba28c'; g.fillRect(x * 32, y * 32, 32, 32); } });
 FLOOR.wrapS = FLOOR.wrapT = THREE.RepeatWrapping; FLOOR.repeat.set(3.5, 2.5);
 
 function build(chunk){
  const root = new THREE.Group(); root.name = NAME; root.position.set(BOOTH.x, BOOTH.y, BOOTH.z); chunk.group.add(root); chunk.castingBooth = root;
- const dark = new THREE.MeshStandardMaterial({ color: 0x2a2333, roughness: .7, metalness: .2 }), chrome = new THREE.MeshStandardMaterial({ color: 0xb8bcc8, roughness: .25, metalness: .9 });
- const pink = new THREE.MeshBasicMaterial({ color: 0xff2e88 }), cyan = new THREE.MeshBasicMaterial({ color: 0x00e5ff }), yellow = new THREE.MeshBasicMaterial({ color: 0xffe500 });
+ const dark = new THREE.MeshStandardMaterial({ color: 0xc8bba0, roughness: .7, metalness: .2 }), chrome = new THREE.MeshStandardMaterial({ color: 0x9e7754, roughness: .6, metalness: .35 });
+ const pink = new THREE.MeshBasicMaterial({ color: 0xd6ac77 }), cyan = new THREE.MeshBasicMaterial({ color: 0x89b8b0 }), yellow = new THREE.MeshBasicMaterial({ color: 0xe4c794 });
  const box = (w, h, d, x, y, z, m = dark) => { const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); mesh.position.set(x, y, z); root.add(mesh); return mesh; };
  const W = BOOTH.w / 2, D = BOOTH.d / 2, H = BOOTH.h;
  //  Floor, back wall with a mural and a mirror, side walls, roof with an overhang.
@@ -74,14 +73,13 @@ function build(chunk){
   //  Neon tubes along the front edges and up the corners.
   box(.05, H - .2, .05, sx * (W - .02), H / 2, D - .02, sx < 0 ? pink : cyan);
   box(.05, .05, BOOTH.d - .3, sx * (W - .27), .3, 0, sx < 0 ? pink : cyan);
-  //  Studs on the walls.
-  const poster = new THREE.Mesh(new THREE.PlaneGeometry(BOOTH.d - .4, H - .6), new THREE.MeshStandardMaterial({ map: POSTER, roughness: .9 })); poster.position.set(sx * (W + .01), H / 2 - .05, 0); poster.rotation.y = sx * Math.PI / 2; root.add(poster);
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++){ const s = new THREE.Mesh(new THREE.ConeGeometry(.05, .12, 4), chrome); s.rotation.z = -sx * Math.PI / 2; s.position.set(sx * (W + .02), .35 + j * 1.45, -D + .5 + i * .8); if (j === 1) continue; root.add(s); }
+  // Timber battens soften the side walls without poster clutter.
+  for(let i=0;i<12;i++)box(.09,H-.35,.12,sx*(W+.02),H/2,-D+.22+i*.4,chrome);
  }
  box(BOOTH.w + .9, .28, BOOTH.d + 1.2, 0, H + .14, .35);
  box(BOOTH.w + .9, .06, .06, 0, H, D + .93, yellow);
- const sign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.4), new THREE.MeshBasicMaterial({ map: SIGN, transparent: true })); sign.position.set(0, H + .9, D + .5); root.add(sign);
- box(5.8, 1.55, .12, 0, H + .9, D + .42);
+ const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.4, .75), new THREE.MeshBasicMaterial({ map: SIGN, transparent: true })); sign.position.set(0, H + .65, D + .5); root.add(sign);
+ box(4.6, .9, .12, 0, H + .65, D + .42);
  //  Counter with a terminal on the left.
  const cx = COUNTER.x - BOOTH.x, cz = COUNTER.z - BOOTH.z - .55;
  box(2.4, 1.05, .6, cx, .53, cz); box(2.5, .07, .7, cx, 1.08, cz, chrome); box(2.4, .04, .02, cx, .9, cz + .31, pink);
@@ -91,7 +89,7 @@ function build(chunk){
  const ring = new THREE.Mesh(new THREE.TorusGeometry(.9, .03, 6, 32), pink); ring.rotation.x = Math.PI / 2; ring.position.set(1.2, .43, -.3); root.add(ring);
  //  Spotlight cones.
  for (const x of [-1.6, 1.2]){ const cone = new THREE.Mesh(new THREE.ConeGeometry(.9, 3, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff4c8, transparent: true, opacity: .08, depthWrite: false, side: THREE.DoubleSide })); cone.position.set(x, H - 1.5, -.3); root.add(cone); }
- const lamp = new THREE.PointLight(0xff6ab0, 1.4, 9, 2); lamp.position.set(0, H - .4, .4); root.add(lamp); chunk.lights?.push(lamp);
+ const lamp = new THREE.PointLight(0xffd9a3, .8, 9, 2); lamp.position.set(0, H - .4, .4); root.add(lamp); chunk.lights?.push(lamp);
  //  Collision: back wall, side walls, counter, pedestal.
  const add = (x0, x1, z0, z1, top) => chunk.collisionAABBs.push({ minX: BOOTH.x + x0, maxX: BOOTH.x + x1, minZ: BOOTH.z + z0, maxZ: BOOTH.z + z1, maxY: BOOTH.y + top });
  add(-W, W, -D, -D + .25, H); add(-W, -W + .25, -D, D, H); add(W - .25, W, -D, D, H);

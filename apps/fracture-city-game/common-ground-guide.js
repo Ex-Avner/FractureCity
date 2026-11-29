@@ -5,7 +5,7 @@ if(typeof State==='undefined'||typeof Player==='undefined')return;
 const DESTINATIONS=Object.freeze([
  {id:'read',title:'Reading garden',verb:'Read a classic',detail:'A new passage every day. A whole shelf behind it.',at:[167,1,35.6],hint:'Press E at the Reading Wall.',color:'#e4c181',number:'01'},
  {id:'listen',title:'Listening room',verb:'Find your soundtrack',detail:'Original music, played on your own radio.',at:[179,1,26.9],hint:'Press E to choose a track.',color:'#b5bddb',number:'02'},
- {id:'arcade',title:'The arcade corner',verb:'Play something',detail:'Breaking Ned — one tap, one more try.',at:[149.7,1,27.5],hint:'Press E to play Breaking Ned.',color:'#d9a17e',number:'03'},
+ {id:'arcade',title:'Newsman Ned Arcade',verb:'Play something',detail:'Twelve cabinets inside the neon hall beside the garden.',at:[203.5,1,24],hint:'Walk inside and approach a cabinet.',color:'#d9a17e',number:'03'},
  {id:'gallery',title:'People’s Gallery',verb:'Leave something of yours',detail:'Resident stories, photographs and songs.',at:[168,1,62.4],hint:'Approach a display and press E.',color:'#d9a17e',number:'04'},
  {id:'overlook',title:'The overlook',verb:'Take in the hall',detail:'Take the teal-lit stair to a quiet place above the hall.',at:[143,7,52],hint:'You’re here. Look out across Common Ground.',color:'#91c4c3',number:'05'},
  {id:'theory',title:'Theory library',verb:'Follow an idea',detail:'The Collapse of Meaning, chapter by chapter.',at:[155,1,26.9],hint:'Press E to open the theory library.',color:'#e4c181',number:'06'},
