@@ -70,7 +70,7 @@ document.addEventListener('city-art-change',()=>setTimeout(refresh,1500));
 
 // ─── Creative only in solo ──────────────────────────────────────────────────
 const toggleFree=window.shToggleFreeBuild;
-window.shToggleFreeBuild=function(){if(online()&&!State.ui.freeBuild){toast('Creative is for solo cities. Online you build with what you buy or earn.','info');return}const r=toggleFree.apply(this,arguments);render();paint();return r};
+window.shToggleFreeBuild=function(){if(window.FCCityPlay&&!FCCityPlay.canBuild())return FCCityPlay.explain();if(online()&&!State.ui.freeBuild){toast('Creative is for solo cities. Online you build with what you buy or earn.','info');return}const r=toggleFree.apply(this,arguments);render();paint();return r};
 setInterval(()=>{if(online()&&State.ui.freeBuild){State.ui.freeBuild=false;render()}},500);
 
 // ─── Holding ────────────────────────────────────────────────────────────────
@@ -81,6 +81,7 @@ function apply(keep){
  const sku=I.slots[I.sel],it=parse(sku),A=window.CityArt,K=window.CityBuild;
  if(A&&!keep){A.cancelStamp?.();A.selected?.clear()}
  if(!it){if(K)K.enabled=false;if(A)A.enabled=false;return}
+ if((it.kind==='block'||it.kind==='kit')&&window.FCCityPlay&&!FCCityPlay.canBuild()){if(K)K.enabled=false;if(A)A.enabled=false;return}
  if(it.kind==='block'){if(K)K.enabled=false;if(A)A.enabled=false;if(BLOCKS[it.id]){HOTBAR[HOTBAR.length-1]=it.id;heldSlot=HOTBAR.length-1}return}
  if(it.kind==='kit'){if(A)A.enabled=false;if(K){K.enabled=true;if(kitDef(it.shape))K.shape=it.shape;K.material=it.material}return}
  if(it.kind==='furn'){if(K)K.enabled=false;const item=window.FCFurniture?.items?.[it.id];if(A&&item){A.enabled=true;A.stageBlueprint({format:'fracture-city-art',v:1,objects:FCFurniture.rows(item)},item.name);A.stamp.sku=sku}}
@@ -142,11 +143,12 @@ function icon(sku){const it=parse(sku);if(!it)return'';
  return src?`<img class="ic-furn" src="${src}" alt="">`:'<i class="ic-block"></i>';
 }
 let flash=0,lastBar='';
+function visibleSlots(){return I.slots.map((s,i)=>({s,i})).filter(({s})=>!window.FCCityPlay||FCCityPlay.canBuild()||s?.startsWith('f:'))}
 function paint(showName){
  const show=!!(State.ui.construct&&Player.mode==='walk'&&!State.ui.paused&&!State.ui.inArcade&&!I.open);
  bar.hidden=!show;if(!show)return;
  const sig=JSON.stringify([I.slots,I.sel,I.slots.map(count),balance(),creative()]);
- if(sig!==lastBar){lastBar=sig;bar.innerHTML=`<div class="hb-slots">${I.slots.map((s,i)=>`<button data-slot="${i}" class="${i===I.sel?'on':''}" title="${esc(label(s))}">${icon(s)}<em>${s?(creative()?'∞':count(s)):''}</em><small>${i+1}</small></button>`).join('')}</div><button data-inv class="hb-inv" title="Inventory · I">☰<span>${creative()?'Creative':'¢ '+balance()}</span></button><div class="hb-name"></div>`}
+ if(sig!==lastBar){lastBar=sig;bar.innerHTML=`<div class="hb-slots">${visibleSlots().map(({s,i})=>`<button data-slot="${i}" class="${i===I.sel?'on':''}" title="${esc(label(s))}">${icon(s)}<em>${s?(creative()?'∞':count(s)):''}</em><small>${i+1}</small></button>`).join('')}</div><button data-inv class="hb-inv" title="Inventory · I">☰<span>${creative()?(window.FCCityPlay?.canBuild()?'Creative':'Furniture'):'¢ '+balance()}</span></button><div class="hb-name"></div>`}
  if(showName){const n=bar.querySelector('.hb-name');n.textContent=I.slots[I.sel]?label(I.slots[I.sel]):'Empty hand';n.classList.add('on');clearTimeout(flash);flash=setTimeout(()=>n.classList.remove('on'),1400)}
 }
 setInterval(()=>paint(false),200);
@@ -166,19 +168,19 @@ function tile(sku,extra=''){const n=count(sku),it=parse(sku);return`<button clas
 function shopTile(item){const stack=item.stack||1;return`<div class="iv-shop">${icon(item.sku)}<div><b>${esc(item.name)}</b><small>${item.category?esc(item.category)+' · ':''}¢ ${item.price}${stack>1?' each':''} · you hold ${count(item.sku)}</small></div><button data-buy="${item.sku}" data-q="1">Buy 1</button>${stack>1?`<button data-buy="${item.sku}" data-q="${stack}">Buy ${stack} · ¢ ${item.price*stack}</button>`:''}</div>`}
 function drawInv(){
  if(!I.open)return;const c=I.catalog;if(!c){inv.innerHTML='<p>Loading the shop…</p>';return}
- const tabs=[['bag','Backpack'],['shop','Shop'],['kit','Room kit'],...(creative()?[['creative','Creative']]:[])];if(!tabs.some(t=>t[0]===I.tab))I.tab='bag';
+ const structural=!window.FCCityPlay||FCCityPlay.canBuild();const tabs=[['bag','Backpack'],['shop','Shop'],...(structural?[['kit','Room kit']]:[]),...(creative()?[['creative',structural?'Creative':'Furniture']]:[])];if(!tabs.some(t=>t[0]===I.tab))I.tab='bag';
  let body='';
  if(I.tab==='bag'){
   const blocks=[...new Set([...Inventory.keys()].map(Number).filter(id=>BLOCKS[id]&&shInvCount(id)>0).map(id=>'b:'+id).concat(online()?Object.keys(I.server?.items||{}).filter(s=>s.startsWith('b:')&&count(s)>0):[]))];
   const furn=c.furniture.map(i=>i.sku).filter(s=>count(s)>0);
-  body=`<h3>Furniture</h3><div class="iv-grid">${furn.map(s=>tile(s)).join('')||'<p class="iv-empty">No furniture yet. Buy some in the Shop.</p>'}</div><h3>Blocks & finishes</h3><div class="iv-grid">${blocks.map(s=>tile(s,!online()&&MATERIALS[parse(s).id]?`<i class="iv-melt" data-melt="${parse(s).id}" title="Sell 1 for ¢ ${shMat4Block(parse(s).id).value}">¢</i>`:'')).join('')||'<p class="iv-empty">No blocks yet. Mine some (hold left-click in build mode) or buy finishes in the Shop.</p>'}</div>`;
+  body=`<h3>Furniture</h3><div class="iv-grid">${furn.map(s=>tile(s)).join('')||'<p class="iv-empty">No furniture yet. Buy some in the Shop.</p>'}</div><h3>Blocks & finishes</h3><div class="iv-grid">${blocks.map(s=>tile(s,!online()&&MATERIALS[parse(s).id]?`<i class="iv-melt" data-melt="${parse(s).id}" title="Sell 1 for ¢ ${shMat4Block(parse(s).id).value}">¢</i>`:'')).join('')||'<p class="iv-empty">No stored materials. Block tools are available in Creative Sandbox.</p>'}</div>`;
  }
- if(I.tab==='shop'){const cats=[...new Set(c.furniture.map(i=>i.category))];body=`<h3>Workshop finishes</h3><div class="iv-shoplist">${c.blocks.map(shopTile).join('')}</div>`+cats.map(k=>`<h3>${esc(k)}</h3><div class="iv-shoplist">${c.furniture.filter(i=>i.category===k).map(shopTile).join('')}</div>`).join('')}
+ if(I.tab==='shop'){const cats=[...new Set(c.furniture.map(i=>i.category))];body=`${structural?'<h3>Workshop finishes</h3><div class="iv-shoplist">'+c.blocks.map(shopTile).join('')+'</div>':''}`+cats.map(k=>`<h3>${esc(k)}</h3><div class="iv-shoplist">${c.furniture.filter(i=>i.category===k).map(shopTile).join('')}</div>`).join('')}
  if(I.tab==='kit'){const owned=c.blocks.filter(b=>b.pattern!=='door'&&(creative()||count(b.sku)>0));I.kitMat=owned.some(b=>b.id===I.kitMat)?I.kitMat:owned[0]?.id;
   body=owned.length?`<h3>Finish</h3><div class="iv-grid">${owned.map(b=>`<button class="iv-tile ${b.id===I.kitMat?'picked':''}" data-kitmat="${b.id}">${icon(b.sku)}<span>${esc(b.name)}</span><em>${creative()?'∞':count(b.sku)}</em></button>`).join('')}</div><h3>Shape</h3><p class="iv-note">Pick a shape, then a hotbar slot. Pieces use the finish blocks they are made of.</p><div class="iv-grid">${(window.CityBuild?.defs||[]).filter(d=>!/door/.test(d[0])).map(d=>tile('k:'+d[0]+':'+I.kitMat)).join('')}</div><h3>Doors</h3><div class="iv-grid">${['b:142','b:143'].map(s=>tile('k:'+(s==='b:142'?'door':'steel-door')+':'+s.slice(2))).join('')}</div>`:`<p class="iv-empty">Room-kit pieces are built from workshop finishes. Buy some in the Shop first.</p>`}
- if(I.tab==='creative'){body=`<h3>Furniture</h3><div class="iv-grid">${c.furniture.map(i=>tile(i.sku)).join('')}</div><h3>Finishes</h3><div class="iv-grid">${c.blocks.map(b=>tile(b.sku)).join('')}</div><h3>City blocks</h3><div class="iv-grid">${Object.keys(MATERIALS).map(Number).filter(id=>BLOCKS[id]&&id<120).map(id=>tile('b:'+id)).join('')}</div>`}
+ if(I.tab==='creative'){body=`<h3>Furniture</h3><div class="iv-grid">${c.furniture.map(i=>tile(i.sku)).join('')}</div>${structural?'<h3>Finishes</h3><div class="iv-grid">'+c.blocks.map(b=>tile(b.sku)).join('')+'</div><h3>City blocks</h3><div class="iv-grid">'+Object.keys(MATERIALS).map(Number).filter(id=>BLOCKS[id]&&id<120).map(id=>tile('b:'+id)).join('')+'</div>':''}`}
  const hint=I.picked?`Now click a hotbar slot for <b>${esc(label(I.picked))}</b>, or press 1–8.`:'Click an item, then a hotbar slot. Or hover an item and press 1–8.';
- inv.innerHTML=`<header><div><small>${online()?'ONLINE · ITEMS ARE KEPT ON THE SERVER':'SOLO CITY'}</small><h2>Inventory</h2></div><div class="iv-wallet">${creative()?'<b>Creative</b>':`<b>¢ ${balance()}</b><small>credits</small>`}</div>${online()?'':`<button data-creative class="${creative()?'on':''}">Creative ${creative()?'on':'off'} · G</button>`}<button data-close>Close · I</button></header><nav>${tabs.map(([k,l])=>`<button data-tab="${k}" class="${k===I.tab?'on':''}">${l}</button>`).join('')}<span class="iv-gap"></span><button data-atelier>Atelier…</button></nav><div class="iv-body">${body}</div><footer><p>${hint}</p><div class="iv-hotbar">${I.slots.map((s,i)=>`<button data-hslot="${i}" class="${i===I.sel?'on':''}" title="${esc(label(s))}">${icon(s)}<em>${s?(creative()?'∞':count(s)):''}</em><small>${i+1}</small>${s?`<i data-clear="${i}" title="Empty this slot">×</i>`:''}</button>`).join('')}</div></footer>`;
+ inv.innerHTML=`<header><div><small>${online()?'ONLINE · ITEMS ARE KEPT ON THE SERVER':'SOLO CITY'}</small><h2>Inventory</h2></div><div class="iv-wallet">${creative()?'<b>'+ (structural?'Creative':'Art supplies')+'</b>':`<b>¢ ${balance()}</b><small>credits</small>`}</div>${online()||!structural?'':`<button data-creative class="${creative()?'on':''}">Creative ${creative()?'on':'off'} · G</button>`}<button data-close>Close · I</button></header><nav>${tabs.map(([k,l])=>`<button data-tab="${k}" class="${k===I.tab?'on':''}">${l}</button>`).join('')}<span class="iv-gap"></span><button data-atelier>Art studio…</button></nav><div class="iv-body">${body}</div><footer><p>${hint}</p><div class="iv-hotbar">${visibleSlots().map(({s,i})=>`<button data-hslot="${i}" class="${i===I.sel?'on':''}" title="${esc(label(s))}">${icon(s)}<em>${s?(creative()?'∞':count(s)):''}</em><small>${i+1}</small>${s?`<i data-clear="${i}" title="Empty this slot">×</i>`:''}</button>`).join('')}</div></footer>`;
 }
 inv.addEventListener('mouseover',e=>{const t=e.target.closest('[data-item]');I.hover=t?t.dataset.item:null});
 inv.addEventListener('click',e=>{

@@ -64,7 +64,7 @@ function mount(){
  let section='Menu';
  function show(name){
   section=name;title.textContent=name;back.hidden=name==='Menu';quick.hidden=categories.hidden=name!=='Menu';notes.hidden=!['Journal','Touch controls'].includes(name);grid.hidden=['Menu','Journal','Touch controls'].includes(name);
-  for(const b of originals)b.hidden=!(GROUPS[name]||[]).includes(b.dataset.menuName);
+  for(const b of originals){const locked=window.FCCityPlay&&!FCCityPlay.canBuild();b.hidden=!(GROUPS[name]||[]).includes(b.dataset.menuName)||(locked&&b.dataset.menuName==='Free build');if(b.dataset.menuName==='Build mode'){const label=b.querySelector('span');if(label)label.textContent=locked?'Furnish':'Build mode';}}
   if(name==='Journal')journal();if(name==='Touch controls')controls();sheet.scrollTop=0;
   if(name!=='Menu')(['Journal','Touch controls'].includes(name)?notes.querySelector('input,button'):grid.querySelector('button:not([hidden])'))?.focus({preventScroll:true});
  }
@@ -90,7 +90,7 @@ function mount(){
   notes.append(button('Reset controls',()=>{Mobile.resetPreferences();controls()}));
  }
  const icons={Map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',Inventory:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>',Build:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/>',Journal:'<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>'};
- for(const [label,target]of[['Map','Map'],['Inventory','Inventory'],['Build','Build mode'],['Journal',null]]){const b=button(label,()=>target?original(target)?.click():show('Journal'));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[label]+'</svg><span>'+label+'</span>';quick.append(b);}
+ for(const [label,target]of[['Map','Map'],['Inventory','Inventory'],['Build','Build mode'],['Journal',null]]){const b=button(label,()=>target?original(target)?.click():show('Journal'));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[label]+'</svg><span>'+(label==='Build'?'Furnish':label)+'</span>';quick.append(b);}
  for(const name of Object.keys(GROUPS))categories.append(button(name,()=>show(name)));
  head.querySelector('[data-sheet-close]').onclick=()=>Mobile.showKeys(false);back.onclick=()=>{show('Menu');quick.querySelector('button')?.focus()};
  let start=null;head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;start=e.clientY;head.setPointerCapture?.(e.pointerId)});head.addEventListener('pointerup',e=>{if(start!==null&&e.clientY-start>70)Mobile.showKeys(false);start=null});head.addEventListener('pointercancel',()=>start=null);

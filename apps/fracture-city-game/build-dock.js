@@ -42,6 +42,7 @@ for(const name of ['placeBlock','breakBlock']){const inner=window[name];window[n
  recording=[];try{return inner.apply(this,arguments)}finally{const ops=recording;recording=null;if(ops.length){BD.blockHistory.push({ops,free:!!State.ui.freeBuild});if(BD.blockHistory.length>60)BD.blockHistory.shift();BD.blockFuture=[]}}
 }}
 function blockUndo(redo){
+ if(window.FCCityPlay&&!FCCityPlay.canBuild())return FCCityPlay.explain();
  const from=redo?BD.blockFuture:BD.blockHistory,to=redo?BD.blockHistory:BD.blockFuture,step=from.at(-1);
  if(!step)return false;
  //  Outside Creative, undoing would make or lose materials.
@@ -53,6 +54,7 @@ function blockUndo(redo){
 //  Room-kit undo in a solo city gives the finish blocks back (and redo takes
 //  them again). Online, the server does this from the plot itself.
 function kitUndo(redo){
+ if(window.FCCityPlay&&!FCCityPlay.canBuild())return FCCityPlay.explain();
  const K=kit();if(!K)return false;
  if(online()||State.ui.freeBuild||!window.FCInv)return K.quick?.(redo?'redo':'undo');
  const list=redo?K.future:K.history,step=list?.at(-1);if(!step)return false;
