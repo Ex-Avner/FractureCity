@@ -235,7 +235,11 @@ function hint(key,html){if(hinted[key])return;hinted[key]=1;const el=$('#hint');
 
 /* ---------------- update ---------------- */
 const keys={};const drag={on:false,x:0,y:0,dx:0,dy:0};
+let paused=false;
+function setPause(v){paused=!!v&&state==='play';if(paused){for(const k in keys)keys[k]=false;drag.on=false;drag.dx=drag.dy=0;}}
+function drawPause(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='rgba(4,5,12,.6)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#e9ecff';ctx.font='700 '+Math.round(Math.min(W,H)*.075)+'px system-ui,sans-serif';ctx.fillText('PAUSED',W/2,H*.46);ctx.font='600 '+Math.round(Math.min(W,H)*.026)+'px system-ui,sans-serif';ctx.fillStyle='#b9a6ff';ctx.fillText('TAP, SPACE OR P TO STEP BACK IN',W/2,H*.46+Math.min(W,H)*.06);ctx.restore();}
 function update(rdt){
+  if(paused)return;
   let dt=rdt;if(slowT>0){slowT-=rdt;dt*=.35;}
   T+=dt;AX.th+=(state==='play'?AX.om:.16)*dt;shake*=Math.pow(.015,rdt);
   for(const p of parts){p.life+=dt;p.vx*=Math.pow(.25,dt);p.vy*=Math.pow(.25,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;}parts=parts.filter(p=>p.life<p.max);
@@ -339,13 +343,13 @@ function attract(){enemies=[];for(let i=0;i<6;i++){const e=mk(i%3===0?'crystal':
 
 /* ---------------- input ---------------- */
 const gameEl=$('#game');
-cv.addEventListener('pointerdown',e=>{audio();drag.on=true;drag.x=e.clientX;drag.y=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{audio();if(paused){setPause(false);return;}drag.on=true;drag.x=e.clientX;drag.y=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!drag.on)return;drag.dx+=(e.clientX-drag.x)*1.15;drag.dy+=(e.clientY-drag.y)*1.15;drag.x=e.clientX;drag.y=e.clientY;});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,()=>drag.on=false));
-addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if(k.startsWith('Arrow'))e.preventDefault();
+addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='p'&&state==='play'){setPause(!paused);return;}if(paused&&(k===' '||k==='Enter')){e.preventDefault();setPause(false);return;}keys[k]=true;if(k.startsWith('Arrow'))e.preventDefault();
   if((k===' '||k==='Enter')&&state!=='play'&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();start();}});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;drag.on=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;drag.on=false;setPause(true);});document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);});
 $('#playBtn').onclick=start;$('#againBtn').onclick=start;$('#menuBtn').onclick=toMenu;
 const muteBtn=$('#mute');const setMute=()=>{muteBtn.textContent=muted?'SOUND OFF':'SOUND ON';if(master)master.gain.value=muted?0:.9;};setMute();
 muteBtn.onclick=()=>{audio();muted=!muted;store.set('muted',muted);setMute();};
@@ -353,7 +357,7 @@ muteBtn.onclick=()=>{audio();muted=!muted;store.set('muted',muted);setMute();};
 /* ---------------- loop ---------------- */
 let last=performance.now();
 function frame(now){const dt=Math.min(1/30,(now-last)/1000);last=now;const r=cv.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)resize();
-  update(dt);draw();if(state==='play')hud();requestAnimationFrame(frame);}
+  update(dt);draw();if(paused)drawPause();if(state==='play')hud();requestAnimationFrame(frame);}
 reset();$('#menuBest').textContent='Best '+best.toLocaleString();attract();requestAnimationFrame(frame);
 </script>
 </body>

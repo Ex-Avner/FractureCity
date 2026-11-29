@@ -117,7 +117,8 @@ const C={night:'#141a2b',navy:'#1F2638',bone:'#E9E3D5',mustard:'#C9A13B',red:'#C
 /* ---------------- world + camera ---------------- */
 const WW=1550,GY=760,SX=200,SY=598,MAXPULL=150,POWER=.155,STEP=1000/60;
 let SC=1,VW=800,VH=800,camX=0,camY=0,DPR=1;
-function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*DPR));cv.height=Math.max(1,Math.round(r.height*DPR));
+function resize(){const r=cv.getBoundingClientRect();if(r.width<2||r.height<2)return; // a cabinet frame is 0×0 for a moment while it opens
+  DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*DPR));cv.height=Math.max(1,Math.round(r.height*DPR));
   SC=Math.min(r.height/860,r.width/(r.width>r.height?1500:560));VW=r.width/SC;VH=r.height/SC;camY=GY+28/SC+60-VH;buildSky();}
 const toWorld=(cx,cy)=>{const r=cv.getBoundingClientRect();return{x:(cx-r.left)/SC+camX,y:(cy-r.top)/SC+camY};};
 
@@ -192,18 +193,20 @@ function destroy(b){if(b.dead)return;b.dead=true;Composite.remove(engine.world,b
 
 /* ---------------- ammo flow ---------------- */
 function nextShot(){if(!queue.length){cur=null;return;}cur={type:queue.shift()};used=false;renderAmmo();state='aim';$('#tapHint').textContent=AMMO[cur.type].tap;}
+// Matter reads body.type to decide what it is adding ('body', 'constraint'...).
+// Setting body.type='paper' made Composite.add ignore every shot. Ours is .ammo.
 function launch(){const a=AMMO[cur.type],dx=pull.x,dy=pull.y;const b=Bodies.circle(SX+dx,SY+dy,a.r,{density:a.d,friction:.5,restitution:.25,frictionAir:.0008});
-  b.isAmmo=true;b.type=cur.type;Body.setVelocity(b,{x:-dx*POWER,y:-dy*POWER});Body.setAngularVelocity(b,-dx*.002);Composite.add(engine.world,b);shots.push(b);
+  b.isAmmo=true;b.ammo=cur.type;Body.setVelocity(b,{x:-dx*POWER,y:-dy*POWER});Body.setAngularVelocity(b,-dx*.002);Composite.add(engine.world,b);shots.push(b);
   sfx.launch();cur.fired=b;pull=null;state='fly';turnT=0;calmT=0;nedMood=-.4;say(pick(['Here goes!','For the ratings!','Live from the van!']));renderAmmo();}
 function ability(){if(used||!cur||!cur.fired||cur.fired.landed)return;const b=cur.fired;if(!engine.world.bodies.includes(b))return;used=true;sfx.ability();
-  if(b.type==='coffee'){for(const s of[-.2,.2]){const n=Bodies.circle(b.position.x,b.position.y,11,{density:.004,friction:.5,restitution:.25,frictionAir:.0008});n.isAmmo=true;n.type='coffee';
+  if(b.ammo==='coffee'){for(const s of[-.2,.2]){const n=Bodies.circle(b.position.x,b.position.y,11,{density:.004,friction:.5,restitution:.25,frictionAir:.0008});n.isAmmo=true;n.ammo='coffee';
       const sp=Math.hypot(b.velocity.x,b.velocity.y),an=Math.atan2(b.velocity.y,b.velocity.x)+s;Body.setVelocity(n,{x:Math.cos(an)*sp,y:Math.sin(an)*sp});Composite.add(engine.world,n);shots.push(n);}
     debris(b.position.x,b.position.y,10,['#6b4423','#E9E3D5'],120);}
-  else if(b.type==='mic'){const R=230;sfx.blast();shake=16;rings.push({x:b.position.x,y:b.position.y,r:0,life:0});
+  else if(b.ammo==='mic'){const R=230;sfx.blast();shake=16;rings.push({x:b.position.x,y:b.position.y,r:0,life:0});
     for(const o of Composite.allBodies(engine.world)){if(o.isStatic||o===b)continue;const dx=o.position.x-b.position.x,dy=o.position.y-b.position.y,d=Math.hypot(dx,dy)||1;if(d>R)continue;
       Sleeping.set(o,false);const k=(1-d/R);Body.applyForce(o,o.position,{x:dx/d*k*.06*o.mass,y:(dy/d*k-.35*k)*.06*o.mass});if(o.hp!=null&&!o.isAmmo){o.hp-=60*k;if(o.hp<=0)destroy(o);}}
     Composite.remove(engine.world,b);shots=shots.filter(s=>s!==b);debris(b.position.x,b.position.y,20,[C.mustard,C.bone,'#777'],300);}
-  else if(b.type==='anchor'){Body.setVelocity(b,{x:b.velocity.x*.25,y:26});Body.setDensity(b,.02);trailT=.6;}
+  else if(b.ammo==='anchor'){Body.setVelocity(b,{x:b.velocity.x*.25,y:26});Body.setDensity(b,.02);trailT=.6;}
   else{used=false;}}
 let rings=[],trailT=0;
 
@@ -325,8 +328,8 @@ function draw(){ctx.setTransform(DPR*SC,0,0,DPR*SC,-camX*DPR*SC,-camY*DPR*SC);ct
   else{ctx.strokeStyle=C.red;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(tipL.x,tipL.y);ctx.lineTo(tipR.x,tipR.y);ctx.stroke();}
   if(engine){for(const b of objs){if(b.kind==='blk')drawBlock(b);else if(b.kind==='tire'){ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);ctx.fillStyle='#1b1b1d';ctx.beginPath();ctx.arc(0,0,25,0,7);ctx.fill();ctx.fillStyle='#2e2e33';ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();ctx.fillStyle='#555';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(18,-2,6,4);}ctx.restore();}}
     for(const b of objs)if(b.kind==='trash')drawTrash(b);
-    for(const s of shots){ctx.save();ctx.translate(s.position.x,s.position.y);if(s.circleRadius<12)ctx.scale(.75,.75);drawAmmo(ctx,s.type,s.angle);ctx.restore();
-      if(s.type==='anchor'&&trailT>0){ctx.fillStyle='#ffffff55';ctx.fillRect(s.position.x-6,s.position.y-60,12,50);}}}
+    for(const s of shots){ctx.save();ctx.translate(s.position.x,s.position.y);if(s.circleRadius<12)ctx.scale(.75,.75);drawAmmo(ctx,s.ammo,s.angle);ctx.restore();
+      if(s.ammo==='anchor'&&trailT>0){ctx.fillStyle='#ffffff55';ctx.fillRect(s.position.x-6,s.position.y-60,12,50);}}}
   for(const r of rings){ctx.strokeStyle=`rgba(201,161,59,${1-r.life/.5})`;ctx.lineWidth=8;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.stroke();ctx.strokeStyle=`rgba(233,227,213,${1-r.life/.5})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(r.x,r.y,r.r*.7,0,7);ctx.stroke();}
   for(const p of parts){ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.fillStyle=p.c;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);ctx.restore();}ctx.globalAlpha=1;
   drawNed(52,GY-62);

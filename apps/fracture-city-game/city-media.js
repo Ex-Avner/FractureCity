@@ -122,6 +122,8 @@ function targetVolume(){
   const talking = (typeof Narr !== 'undefined' && Narr.active) || (typeof Dialogue !== 'undefined' && Dialogue.active);
   if (talking) v *= 0.35;
   if (State.ui && (State.ui.paused || State.ui.inIntro)) v *= 0.6;
+  //  A cabinet has its own sound. The radio fades out while you play.
+  if (State.ui && State.ui.inArcade) v = 0;
   return Math.max(0, Math.min(1, v));
 }
 

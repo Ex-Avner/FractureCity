@@ -224,6 +224,8 @@ canvas{display:block;position:fixed;inset:0;}
   font-size:19px;font-weight:600;letter-spacing:.04em;color:#ffe6c0;
   text-shadow:0 1px 5px rgba(0,0,0,.95);
 }
+/* Short screens (phone landscape): the menu scrolls instead of hiding its buttons. Auto margins keep it centred when it fits. */
+.screen{overflow-y:auto;justify-content:flex-start}.screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
 </style>
 </head>
 <body>

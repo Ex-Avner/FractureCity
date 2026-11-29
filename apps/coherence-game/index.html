@@ -253,6 +253,8 @@ html,body{width:100%;height:100vh;background:#000;display:flex;justify-content:c
 #s-taunt .tquote{font-size:12px;letter-spacing:2px;color:#e0a8a8;font-style:italic;
   max-width:620px;text-align:center;line-height:1.7;}
 #s-taunt .tlabel{font-size:8px;letter-spacing:5px;color:#603040;margin-bottom:4px;}
+/* Short screens (phone landscape): the menu scrolls instead of hiding its buttons. Auto margins keep it centred when it fits. */
+#s-start{overflow-y:auto;justify-content:flex-start}#s-start>:first-child{margin-top:auto}#s-start>:last-child{margin-bottom:auto}
 </style>
 </head>
 <body>
@@ -7358,13 +7360,19 @@ let prePlX=W*.5,prePlY=0,prePlFace=1,prePlVx=0,prePlBob=0;
 let preStrikeX=W*.5,preStrikeFlash=0;
 function startPrelude(){
   phase='prelude';
-  preludeT=0;prePhaseT=0;prePhase='wander';
+  preludeT=0;prePhaseT=0;prePhase='wander';preSkip=false;
   prePlX=W*.18;prePlY=H*.78;prePlFace=1;prePlVx=0;prePlBob=0;
   preStrikeFlash=0;
   if(typeof SFX!=='undefined'){SFX.init();}
 }
+// The prelude is half a minute long. Enter or Space skips it (after a beat,
+// so the key that started the game does not skip it by accident).
+let preSkip=false;
+addEventListener('keydown',e=>{if(phase==='prelude'&&preludeT>40&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();preSkip=true;}});
+addEventListener('pointerdown',()=>{if(phase==='prelude'&&preludeT>40)preSkip=true;});
 function updatePrelude(){
   preludeT++;prePhaseT++;
+  if(preSkip&&prePhase!=='powers'&&prePhase!=='end'){preSkip=false;prePhase='powers';prePhaseT=148;preStrikeFlash=0;}
   // ── Wander: player has free A/D movement, ~10s of calm village ──
   if(prePhase==='wander'){
     let dx=0;
@@ -9386,8 +9394,17 @@ function initGame(){
 }
 
 // ── MAIN LOOP ─────────────────────────────────────────
-function loop(){
+// 120 Hz and faster screens call this twice as often as 60 Hz ones, and the
+// whole game steps per frame. Pace it to sixty steps a second on any screen.
+let __loopLast=0,__loopAcc=0;
+function loop(now){
   requestAnimationFrame(loop);
+  if(typeof now==='number'){
+    if(!__loopLast)__loopLast=now;
+    __loopAcc+=Math.min(100,now-__loopLast);__loopLast=now;
+    if(__loopAcc<1000/60-1.5)return;
+    __loopAcc=Math.min(__loopAcc-1000/60,1000/60);
+  }
 
   // HD: establish the hi-res base transform each frame (logical W×H → RS× backing)
   CTX.setTransform(RS,0,0,RS,0,0);
@@ -9407,6 +9424,7 @@ function loop(){
     CTX.clearRect(0,0,W,H);
     updatePrelude();
     drawPrelude();
+    if(preludeT>40&&prePhase!=='end'){CTX.save();CTX.font='600 10px ui-monospace,monospace';CTX.textAlign='right';CTX.fillStyle='rgba(220,230,255,.55)';CTX.fillText('ENTER · SKIP',W-18,H-16);CTX.restore();}
     // Fade overlay still respected
     if(fadeDir!==0){
       fadeP+=fadeDir*.045;fadeP=clamp(fadeP,0,1);

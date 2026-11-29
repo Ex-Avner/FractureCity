@@ -195,7 +195,7 @@ const LEVELS=[
   g:[1,1.5,2,2,2.5,3,3,4,5,6,7,8,9,10],s:'sssgggggggggrr',pre:{1:{},4:{b:1},6:{b:1},8:{}}},
  {name:'Smoke on the Ridge',kind:'volcano',sev:2,lava:5,ash:2.6,budget:18,target:28,warn:'The volcano pours 5 units of lava and drops ash. Lava only runs downhill.',
   g:[1,1,2,3,4,5,6,9,7,8,9,10,S,S],s:'gggggggrgggrxx',pre:{3:{},5:{},8:{},10:{}}},
- {name:'Alley Twister',kind:'tornado',sev:3,ef:3,path:[5,8],budget:16,target:32,warn:'An EF3 tornado crosses lots 6 to 9. Anything in its path is flattened.',
+ {name:'Alley Twister',kind:'tornado',sev:3,ef:3,path:[4,9],budget:14,target:32,warn:'An EF3 tornado crosses lots 5 to 10. Anything in its path is flattened.',
   g:[2,2,2.5,3,3,3,3,3.5,4,4,4.5,5,5,6],s:'gggggggggggggg',pre:{5:{},6:{},8:{},10:{}}},
  {name:'Dry Season',kind:'wildfire',sev:2,wind:2,ember:1,budget:16,target:28,warn:'Fire comes out of the forest on the right. Wind 2: it jumps any gap of 1 lot. Embers light homes 1 lot from flames.',
   g:[2,2,2.5,3,3,3.5,4,4,5,5,6,6,S,S],s:'ggsggggggggrxx',pre:{4:{},7:{},9:{}}},
@@ -205,11 +205,11 @@ const LEVELS=[
   g:[1,2,2.5,3,3,3.5,4,4.5,5,6,7,8,9,10],s:'ssssggggggggrr',pre:{2:{},3:{b:1},5:{b:1},7:{},9:{}}},
  {name:'Aftershock',kind:'quake',sev:4,mag:7,budget:30,target:36,warn:'Strength-7 shaking on a sandy town. Fires will follow.',
   g:[1,1,1.5,2,2,2.5,3,3,3.5,4,4,5,6,7],s:'ssssgsssggsgrr',pre:{1:{b:1},2:{b:1},4:{b:1},5:{b:1},7:{b:1},8:{b:1}}},
- {name:'The Wedge',kind:'tornado',sev:5,ef:4,path:[3,9],budget:22,target:36,warn:'An EF4 wedge tornado crosses lots 4 to 10. Concrete won\'t hold this one.',
+ {name:'The Wedge',kind:'tornado',sev:5,ef:4,path:[3,9],budget:16,target:36,warn:'An EF4 wedge tornado crosses lots 4 to 10. Concrete won\'t hold this one.',
   g:[2,2,2,2.5,3,3,3,3.5,4,4,4.5,5,5.5,6],s:'gggggggggggggg',pre:{3:{},5:{},6:{},8:{},9:{},11:{}}},
- {name:'Red Flag Day',kind:'wildfire',sev:4,wind:3,ember:2,budget:22,target:36,warn:'Wind 3: fire jumps gaps of 1 or 2 lots. Embers light homes 2 lots from flames.',
+ {name:'Red Flag Day',kind:'wildfire',sev:4,wind:3,ember:2,budget:17,target:36,warn:'Wind 3: fire jumps gaps of 1 or 2 lots. Embers light homes 2 lots from flames.',
   g:[1,1.5,2,2,2.5,3,3,3.5,4,4.5,5,5.5,S,S],s:'ssgggggggggrxx',pre:{3:{},5:{},8:{},10:{}}},
- {name:'Mountain Mood',kind:'volcano',sev:5,lava:9,ash:3.6,budget:26,target:36,warn:'9 units of lava and heavy ash. The ridge is lower this time.',
+ {name:'Mountain Mood',kind:'volcano',sev:5,lava:11,ash:4.4,budget:20,target:36,warn:'11 units of lava and heavy ash. The ridge is lower this time.',
   g:[1,1.5,2,2.5,3,4,5,6,7.5,7,8,9,S,S],s:'gggggggggrggxx',pre:{2:{},4:{},6:{},9:{},11:{}}},
 ];
 
@@ -397,7 +397,7 @@ function debris(i){const x=cx(i),y=gy(cols[i].g)-20;const col=cols[i].house&&col
 
 /* ================= drawing ================= */
 let SC=1,OX=0,OY=0,DPR=1;
-function resize(){const st=$('#scroller').getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);
+function resize(){const st=$('#scroller').getBoundingClientRect();if(st.width<2||st.height<2)return;DPR=Math.min(2,devicePixelRatio||1);
   SC=Math.min(st.height/VHH,Math.max(st.width/WW,Math.min(1,st.height/VHH)));const cw=Math.max(st.width,Math.ceil(WW*SC+16));cv.style.width=cw+'px';
   cv.width=Math.max(1,Math.round(cw*DPR));cv.height=Math.max(1,Math.round(st.height*DPR));OX=(cw-WW*SC)/2;OY=(st.height-VHH*SC)/2-VT*SC;}
 function storm(){if(mode==='build'||mode==='menu')return 0;return clamp(simT/1.5,0,1)*clamp((SIM_LEN-.5-simT)/2.5,0,1);}

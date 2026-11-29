@@ -55,6 +55,8 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #pause{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:4;background:#ffffff14;border:1px solid #ffffff33;color:var(--ink);border-radius:10px;font:700 11px var(--mono);padding:8px 10px}
 .touch #pause{top:max(76px,env(safe-area-inset-top));bottom:auto;right:auto;left:max(12px,env(safe-area-inset-left))}
 @media (max-width:560px){.hud{grid-template-columns:1fr 1fr}.mid{grid-column:1/3;grid-row:1;font-size:18px}.side b{font-size:15px}}
+/* Short screens (phone landscape): the menu scrolls instead of hiding its buttons. Auto margins keep it centred when it fits. */
+.card{overflow-y:auto;place-items:start center}.card>.in{margin-block:auto}
 </style>
 </head>
 <body>

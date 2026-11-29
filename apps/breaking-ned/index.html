@@ -131,7 +131,7 @@ const PAPER=[['Anchor clears {n} towers; city unmoved','Witnesses describe the f
 const pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- world ---------- */
-let state='menu',T=0,ned,towers,letters,parts,falling,score,best=store.get('best',0),speed,spawnX,headline,hIdx,heads,liveT,shake,lastMile,flash,deadT;
+let overAt=0,paused=false,state='menu',T=0,ned,towers,letters,parts,falling,score,best=store.get('best',0),speed,spawnX,headline,hIdx,heads,liveT,shake,lastMile,flash,deadT;
 const GROUND=60;
 function newHeadline(){let h;do{h=pick(HEADLINES)}while(headline&&h===headline);headline=h;hIdx=0;skip();renderHeadline();}
 function skip(){while(hIdx<headline.length&&headline[hIdx]===' ')hIdx++;}
@@ -163,7 +163,8 @@ function drawSky(){const ph=(T/40)%SKY.length,i=Math.floor(ph),k=ph-i,a=SKY[i],b
 function speedNow(){return state==='play'?speed*(liveT>0?1.15:1):60;}
 
 /* ---------- drawing: towers ---------- */
-function drawTower(t){const gy=t.gy+(t.move?Math.sin(T*1.6+t.ph)*t.move:0),x=t.x,w=t.w;
+function towerGap(t){return t.gy+(t.move?Math.sin(T*1.6+t.ph)*t.move:0);}
+function drawTower(t){const gy=t.gyNow??towerGap(t),x=t.x,w=t.w;
   // lower: a building block with windows
   const by=gy+t.g,bh=H-GROUND-by;ctx.fillStyle=C.navy;ctx.fillRect(x,by,w,bh+4);ctx.fillStyle='#2a3350';ctx.fillRect(x,by,8,bh);ctx.fillStyle='#161c2c';ctx.fillRect(x+w-8,by,8,bh);
   let s=t.seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let yy=by+26;yy<H-GROUND-10;yy+=16)for(let xx=x+14;xx<x+w-14;xx+=12){const v=r();if(v<.42){ctx.fillStyle=v<.02?C.red:C.mustard;ctx.fillRect(xx,yy,6,9);}}
@@ -230,12 +231,12 @@ function flap(){audio();if(state==='menu'||state==='over')return;if(state==='rea
 function start(){audio();reset();state='ready';$('#menu').hidden=true;$('#over').hidden=true;$('#hud').hidden=false;renderScore();carla('start');}
 function renderScore(){$('#score').textContent=score;$('#live').hidden=!(liveT>0);}
 function die(){if(state!=='play')return;state='dying';sfx.hit();shake=14;flash=1;burst(ned.x,ned.y,26,[C.bone,C.mustard,C.red,'#f0e7d6'],260);ned.vy=-300;}
-function gameOver(){state='over';const nb=score>best;if(nb){best=score;store.set('best',best);}sfx.sting();carla('death');
+function gameOver(){state='over';overAt=performance.now();const nb=score>best;if(nb){best=score;store.set('best',best);}sfx.sting();carla('death');
   const [h,d]=pick(PAPER);$('#pHead').textContent=h.replace('{n}',score);$('#pDeck').textContent=d;$('#pScore').textContent=score;$('#pBest').textContent=best;$('#pHeads').textContent=heads;
   $('#pDate').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();$('#pNew').hidden=!nb;$('#hud').hidden=true;$('#over').hidden=false;
   setTimeout(()=>$('#againBtn').focus({preventScroll:true}),50);}
 
-function update(dt){T+=dt;
+function update(dt){if(paused)return;T+=dt;
   for(const p of parts){p.life+=dt;p.vy+=(p.paper?120:600)*dt;p.vx*=p.paper?.98:1;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*4;}parts=parts.filter(p=>p.life<p.max);
   shake*=Math.pow(.01,dt);flash=Math.max(0,flash-dt*3);ned.flapT=Math.max(0,ned.flapT-dt*4);
   if(state==='menu'||state==='ready'){ned.y=H*.42+Math.sin(T*3)*10;ned.rot=Math.sin(T*3)*.08;if(state==='menu')ned.x=W/2;else ned.x=120;if(Math.sin(T*3)<-.95)ned.flapT=1;return;}
@@ -245,7 +246,7 @@ function update(dt){T+=dt;
   if(ned.y<16){ned.y=16;ned.vy=0;}
   if(ned.y>H-GROUND-18){ned.y=H-GROUND-18;die();}
   speed=Math.min(230,150+score*1.6);const sp=speedNow();
-  for(const t of towers)t.x-=sp*dt;spawnX-=sp*dt;
+  for(const t of towers){t.x-=sp*dt;t.gyNow=towerGap(t);}spawnX-=sp*dt;
   if(spawnX<W+60){spawnTower();spawnX+=clamp(250-score*1.2,205,250);}
   towers=towers.filter(t=>t.x>-120);letters=letters.filter(l=>l.t.x>-120);
   if(liveT>0){liveT-=dt;if(liveT<=0){renderScore();}}
@@ -267,6 +268,7 @@ function draw(){ctx.setTransform(S,0,0,S,0,0);ctx.save();ctx.translate((Math.ran
   drawSky();for(const t of towers)drawTower(t);for(const l of letters)drawLetter(l);drawGround();
   for(const p of parts){ctx.globalAlpha=1-p.life/p.max;ctx.fillStyle=p.c;if(p.paper){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillRect(-5,-6,10,12);ctx.fillStyle='#9a9180';ctx.fillRect(-3,-3,6,1);ctx.fillRect(-3,0,5,1);ctx.restore();}else ctx.fillRect(p.x,p.y,p.s,p.s);}
   ctx.globalAlpha=1;drawNed(ned,state==='dying'||state==='over');
+  if(paused){ctx.fillStyle='rgba(10,12,22,.55)';ctx.fillRect(0,0,W,H);ctx.font="30px Anton, Impact, sans-serif";ctx.textAlign='center';ctx.fillStyle=C.bone;ctx.fillText('PAUSED',W/2,H*.45);ctx.font="12px 'IBM Plex Mono', monospace";ctx.fillText('TAP, SPACE OR P TO RESUME',W/2,H*.45+26);ctx.textAlign='start';}
   if(state==='ready'){ctx.font="18px Anton, Impact, sans-serif";ctx.textAlign='center';ctx.fillStyle=C.bone;ctx.globalAlpha=.6+.4*Math.sin(T*5);ctx.fillText('TAP TO FLAP',W/2,H*.62);ctx.globalAlpha=1;ctx.textAlign='start';}
   ctx.restore();
   if(liveT>0){ctx.strokeStyle=C.red;ctx.lineWidth=6;ctx.strokeRect(3,3,W-6,H-6);ctx.fillStyle=`rgba(200,49,43,${.06+.04*Math.sin(T*8)})`;ctx.fillRect(0,0,W,H);}
@@ -279,8 +281,11 @@ function frame(now){const dt=Math.max(0,Math.min(1/30,(now-last)/1000));last=now
 
 /* ---------- input ---------- */
 const game=$('#game');
-game.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();flap();});
-addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(state==='menu'||state==='over')start();else flap();}});
+game.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();if(paused){setPause(false);return;}flap();});
+addEventListener('keydown',e=>{if(e.code==='KeyP'&&(state==='play'||state==='ready')){setPause(!paused);return;}
+ if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();if(e.repeat)return;if(paused){setPause(false);return;}if(state==='menu')start();else if(state==='over'){if(performance.now()-overAt>700)start();}else flap();}});
+function setPause(v){paused=!!v&&(state==='play'||state==='ready');}
+addEventListener('blur',()=>setPause(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);});
 $('#goBtn').onclick=start;$('#againBtn').onclick=start;
 const mb=$('#mute');const sm=()=>{mb.textContent=muted?'MUTED':'SOUND';};sm();mb.onclick=()=>{audio();muted=!muted;store.set('muted',muted);sm();};
 $('#menuBest').textContent=best;
