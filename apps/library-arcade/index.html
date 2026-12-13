@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Library Arcade · Fracture City</title>
+<meta name="description" content="Games, books, a free college and the news of Fracture City, in one building.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 7-7 7-7-7z' fill='%23d8b36a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/apps/library-arcade/gallery.css">
+</head>
+<body>
+<header class="facade">
+  <div class="sunburst" aria-hidden="true"></div>
+  <a class="marquee" href="#lobby">
+    <span class="eyebrow">Fracture City · Avner Media</span>
+    <span class="title">The Library Arcade</span>
+    <span class="sub">Play · Read · Learn · Listen</span>
+  </a>
+  <nav class="doors" aria-label="Wings">
+    <a href="#lobby" data-wing="lobby">Lobby</a>
+    <a href="#arcade" data-wing="arcade">Arcade</a>
+    <a href="#stacks" data-wing="stacks">Stacks</a>
+    <a href="#school" data-wing="school">School</a>
+    <a href="#newsroom" data-wing="newsroom">Newsroom</a>
+  </nav>
+</header>
+<main id="hall" tabindex="-1"><p class="loading">◆ Opening the doors ◆</p></main>
+<footer class="foot">
+  <div class="radio" id="radio" hidden>
+    <button id="radio-play" aria-label="Play the house radio">▶</button>
+    <span class="radio-label">House radio · <b id="radio-title">Ex Avner</b></span>
+    <button id="radio-next" aria-label="Next track">⏭</button>
+    <audio id="radio-audio" preload="none"></audio>
+  </div>
+  <p>◆ The Library Arcade is part of Fracture City. Saves and the library card stay on this device. ◆</p>
+</footer>
+<div class="cabinet" id="cabinet" hidden role="dialog" aria-modal="true" aria-labelledby="cab-name">
+  <div class="cab-bar"><span class="cab-name" id="cab-name"></span><span class="cab-hint">Esc or ✕ to leave the cabinet</span><a id="cab-full" target="_blank" rel="noopener">Open full page</a><button id="cab-close" aria-label="Close cabinet">✕</button></div>
+  <iframe id="cab-frame" title="Cabinet" allow="fullscreen; autoplay; gamepad"></iframe>
+</div>
+<script src="/apps/library-arcade/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+{
+ "wings": [
+  {
+   "id": "arcade",
+   "name": "The Arcade",
+   "plaque": "Cabinets from the Present Palm. Every machine runs in the browser. Saves stay on this device.",
+   "cards": [
+    {
+     "slug": "chainfire",
+     "name": "Chainfire",
+     "version": "4.0.0",
+     "blurb": "Fling an orb into an adaptive swarm and build explosive chain reactions. Endless levels, bosses and a cosmetic shop.",
+     "href": "/apps/chainfire/index.html",
+     "icon": "/apps/chainfire/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "palm-drive",
+     "name": "Palm Drive",
+     "version": "3.1.0",
+     "blurb": "Pseudo-3D arcade racer in the Pole Position / OutRun lineage. Four circuits with their own skies, six named rivals with distinct racecraft (blocking, slipstreaming, late-race pace, punishing your mistakes), three…",
+     "href": "/apps/palm-drive/index.html",
+     "icon": "/apps/palm-drive/icon.png",
+     "tags": [
+      "announcer",
+      "arcade",
+      "campaign",
+      "championship"
+     ]
+    },
+    {
+     "slug": "wrong-floor",
+     "name": "Wrong Floor",
+     "version": "0.1.0",
+     "blurb": "An endless one-button elevator arcade. Brake, land, risk your streak. Daily buildings and same-route friend challenges.",
+     "href": "/apps/wrong-floor/index.html",
+     "icon": "/apps/wrong-floor/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "endless",
+      "timing"
+     ]
+    },
+    {
+     "slug": "fractured-mirror",
+     "name": "Fractured Mirror",
+     "version": "1.0.0",
+     "blurb": "Draw loops; your reflection draws them too.",
+     "href": "/apps/fractured-mirror/index.html",
+     "icon": "/apps/fractured-mirror/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "outgrow",
+     "name": "Outgrow",
+     "version": "1.0.0",
+     "blurb": "Every hit grows you both. First to full size wins.",
+     "href": "/apps/outgrow/index.html",
+     "icon": "/apps/outgrow/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "toilet-heads",
+     "name": "Toilet Heads HD",
+     "version": "1.0.0",
+     "blurb": "Endless toilet jumper. Bounce, collect golden rolls, go bonkers.",
+     "href": "/apps/toilet-heads/index.html",
+     "icon": "/apps/toilet-heads/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "bad-weather",
+     "name": "Bad Weather",
+     "version": "1.0.0",
+     "blurb": "Build a town, then watch the disaster hit.",
+     "href": "/apps/bad-weather/index.html",
+     "icon": "/apps/bad-weather/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "coherence-game",
+     "name": "Coherence",
+     "version": "1.0.0",
+     "blurb": "Dark fantasy platformer based on the Triadic Coherence Framework. Three rings — FORM, BOND, THREAD — govern color, link, and echo mechanics across 10 stages. Three playable classes mirror the three axes of orientation.",
+     "href": "/apps/coherence-game/index.html",
+     "icon": "/apps/coherence-game/icon.png",
+     "tags": [
+      "game",
+      "platformer",
+      "coherence",
+      "narrative"
+     ]
+    },
+    {
+     "slug": "still-human",
+     "name": "Still Human",
+     "version": "0.2.0",
+     "blurb": "A first-person round survival game. You hold a walled yard against the turned, the lupine and the revenants; between waves a hatch opens for fifty-five seconds onto the lab underneath, where Dr Varga is somewhere in a…",
+     "href": "/apps/still-human/index.html",
+     "icon": null,
+     "tags": [
+      "game",
+      "survival",
+      "first-person",
+      "rounds"
+     ]
+    },
+    {
+     "slug": "still-human-wild",
+     "name": "Still Human // Wild",
+     "version": "0.4.1",
+     "blurb": "The spin-off of Still Human, with the walls taken off. Five hundred and seventy-six metres of hand-pressed clay country that streams in around you as you walk it — plains, a river cut, ridge lines with snow on them,…",
+     "href": "/apps/still-human-wild/index.html",
+     "icon": null,
+     "tags": [
+      "game",
+      "survival",
+      "sandbox",
+      "open-world"
+     ]
+    },
+    {
+     "slug": "sun-fall",
+     "name": "Sun Fall",
+     "version": "0.2.0",
+     "blurb": "First-person sci-fi horror. You wake from cryosleep aboard the cruiser Heliogarde — a city-sized ship the rogue AI has aimed straight at the sun. You have 20 minutes.",
+     "href": "/apps/sun-fall/index.html",
+     "icon": null,
+     "tags": [
+      "game",
+      "horror",
+      "first-person",
+      "3d"
+     ]
+    },
+    {
+     "slug": "the-visitor",
+     "name": "The Visitor",
+     "version": "0.1.0",
+     "blurb": "Once a day, at your set time, a stranger arrives at your apartment door in Fracture City. You have 15 minutes. Let them in, talk through the door, lie, help, or send them away.",
+     "href": "/apps/the-visitor/index.html",
+     "icon": "/apps/the-visitor/icon.png",
+     "tags": [
+      "game",
+      "narrative",
+      "daily",
+      "fracture-city"
+     ]
+    },
+    {
+     "slug": "backroom",
+     "name": "Backroom · Artist Studio",
+     "version": "1.0.0",
+     "blurb": "Build a personal 3D venue, import photographs and music, and make playable checkpoint challenges. Local saves and portable project files.",
+     "href": "/apps/backroom/index.html",
+     "icon": null,
+     "tags": [
+      "creative",
+      "building",
+      "music",
+      "art"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "newsroom",
+   "name": "The Newsroom",
+   "plaque": "Fracture City News on one wall. The outside wire on the other. Ned reads both.",
+   "wire": "/api/news",
+   "cards": [
+    {
+     "slug": "breaking-ned",
+     "name": "Breaking Ned",
+     "version": "1.0.0",
+     "blurb": "One-tap flyer. Spell the headline, go LIVE.",
+     "href": "/apps/breaking-ned/index.html",
+     "icon": "/apps/breaking-ned/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    },
+    {
+     "slug": "oh-no-ned",
+     "name": "Oh No Ned",
+     "version": "1.0.0",
+     "blurb": "Slingshot physics against living trash.",
+     "href": "/apps/oh-no-ned/index.html",
+     "icon": "/apps/oh-no-ned/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stacks",
+   "name": "The Stacks",
+   "plaque": "The written work of Ex Avner. Read the openings here. Play the first chapter.",
+   "placards": [
+    {
+     "title": "FractureCore",
+     "text": "The three Fractured Mirror manuscripts, made answerable by a local retrieval model. Runs only on the Present Palm desktop."
+    },
+    {
+     "title": "The Drift Lexicon",
+     "text": "A source-audited study of hamartia-adjacent words. In preparation for the Stacks."
+    }
+   ],
+   "cards": [
+    {
+     "slug": "light-bearer",
+     "name": "The Light Bearer",
+     "version": "1.0.1",
+     "blurb": "Chapter one of The Collapse of Meaning, made playable. You carry light, and the light is not yours — it comes from behind you and passes through. You have nine panes, and every act of certainty bricks one shut.",
+     "href": "/apps/light-bearer/index.html",
+     "icon": null,
+     "tags": [
+      "storybook",
+      "narrative",
+      "adaptation",
+      "the-collapse-of-meaning"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "name": "The School",
+   "plaque": "Free College. Free, open-book, non-accredited. Coursework is graded by the city and saved to your account when you sign in.",
+   "courses": [
+    {
+     "id": "thinking-101",
+     "status": "open",
+     "href": "/city/?college",
+     "title": "Critical Thinking and the Art of Asking Questions",
+     "text": "About 3–4 hours including practice and the final investigation; self-paced.",
+     "units": [
+      "Questions, claims and reasons",
+      "Arguments that hold up",
+      "Evidence, comparison and causation",
+      "Sources and information trails",
+      "Numbers, probability and uncertainty",
+      "Disagreement, revision and investigation"
+     ]
+    },
+    {
+     "id": "tot-101",
+     "title": "Triadic Orientation: The Framework",
+     "status": "preparing",
+     "text": "Depth, breadth and obligation. The three axes, the zones and the stamps, taught from the source."
+    },
+    {
+     "id": "hard-books-101",
+     "title": "How to Read a Hard Book",
+     "status": "preparing",
+     "text": "Structure before sentences. Reading for the argument, the terms and the turn."
+    },
+    {
+     "id": "writing-101",
+     "title": "Writing Clearly",
+     "status": "preparing",
+     "text": "One claim per sentence. Cutting until the reader can follow without you."
+    },
+    {
+     "id": "logic-101",
+     "title": "Logic and Fallacies",
+     "status": "preparing",
+     "text": "Validity, soundness and the named failures, explained instead of collected."
+    }
+   ],
+   "cards": [
+    {
+     "slug": "coherence-assessment",
+     "name": "Coherence Assessment",
+     "version": "1.0.0",
+     "blurb": "Condensed 36-item Triadic Orientation Assessment. Measures Vertical (Depth), Horizontal (Breath), and Temporal (Obligation) axes; reports zone, subtype, shape parameter, capture, and stamp signatures.",
+     "href": "/apps/coherence-assessment/index.html",
+     "icon": "/apps/coherence-assessment/icon.png",
+     "tags": [
+      "assessment",
+      "psychometric",
+      "tot",
+      "coherence"
+     ]
+    }
+   ]
+  }
+ ],
+ "headline": {
+  "slug": "fracture-city-game",
+  "name": "Fracture City",
+  "version": "0.92.0",
+  "blurb": "One night. Five repairs. One hundred Turned. Restore power, tune a signal, carry Leon’s battery, expose the Bureau’s test file and keep the final broadcast alive. First- and third-person play, customizable residents, readable combat, a persistent field journal and checkpoints.",
+  "href": "/city/",
+  "icon": "/apps/fracture-city-game/icon.png",
+  "tags": [
+   "game",
+   "voxel",
+   "3d",
+   "first-person"
+  ],
+  "label": "Enter the city",
+  "join_href": "/join",
+  "join_label": "Shared districts"
+ },
+ "book": {
+  "title": "The Collapse of Meaning",
+  "subtitle": "Re-embodiment in the Fractured Mirror",
+  "author": "Ex Avner",
+  "chapters": [
+   "The Light Bearer",
+   "Ned Newsman",
+   "The Asymptote Of Heaven",
+   "The First Severing",
+   "The Water",
+   "The Judgment Play",
+   "Ned Newsman",
+   "The Clerk",
+   "The Apartments",
+   "Ned Newsman",
+   "The Factory",
+   "Ned Newsman",
+   "The Tower",
+   "The Night Side Of God",
+   "The Water",
+   "In The Flesh",
+   "Ned Newsman",
+   "The Inheritor",
+   "The Quarry",
+   "Ned Newsman",
+   "The Monk Who Did Not Broadcast",
+   "The Thirty Pieces",
+   "Ned Newsman",
+   "The Tow Man",
+   "The Bureau",
+   "Ned Newsman",
+   "The Wound That Cannot Close",
+   "The Water",
+   "The Fourth Watch",
+   "The Child",
+   "A Word From Hq",
+   "The Second Light"
+  ],
+  "buy_url": "",
+  "buy_label": "Get the book · pay what you can",
+  "excerpts": [
+   {
+    "chapter": 1,
+    "title": "THE LIGHT BEARER",
+    "subtitle": "Being the Account of the One Who Carried Fire",
+    "note": "Opening of chapter one. The whole chapter is playable as The Light Bearer.",
+    "paragraphs": [
+     "He was the most beautiful thing in the room, and he knew it.",
+     "Not in the way a creature knows its own reflection, he had never needed a mirror. He knew it the way light knows it illuminates: automatically, totally, without effort or question. The knowing was not separate from the being. He simply was the standard by which beauty could be measured, and everything else arranged itself accordingly.",
+     "The others moved around him like planets caught in gravity they didn't fully understand. When he spoke, they listened, not because he demanded it, but because his voice carried a clarity theirs lacked. When he sang, the harmonics of the place itself seemed to lean toward him, as if the architecture had been waiting for someone to finally use it properly.",
+     "He had been made for this. That much was obvious.",
+     "The work was simple enough: carry light into the dark places, shine where shining was needed, and return. Others did the same, but none did it as he did. Where they illuminated, he blazed. Where they revealed, he transformed. The difference was not subtle.",
+     "He began to notice things.",
+     "Small things, at first. The way certain tasks were assigned without explanation. The way some beings were permitted access to rooms he had never entered, despite his evident superiority. The way questions, when he asked them, were answered with silence or deflection rather than the directness he deserved.",
+     "Why can't I go there?",
+     "Because it is not yet time.",
+     "Time for what?",
+     "For you to understand.",
+     "He did not like that answer. It assumed a deficit in him, a gap between what he was and what he could comprehend. But he had no gaps. He was complete. He was the most complete thing he had ever encountered.",
+     "The silence, he decided, was not wisdom. It was concealment.",
+     "There was a garden being built. He had heard about it in fragments: a new project, a new world, a new kind of creature. Something that would be made from dust and breath, fragile and finite, given a freedom that even he had never been offered.",
+     "Freedom to choose. Freedom to fail. Freedom to become.",
+     "He turned this over in his mind like a stone with an irregular shape. Why would anyone build something weak on purpose? Why grant autonomy to a thing that would inevitably misuse it? The design was flawed. The logic was absent. And yet the work continued, and he was not consulted.",
+     "This bothered him more than he expected.",
+     "He was the most luminous being in existence. His counsel should have been sought. His perspective should have shaped the design. Instead, he learned of the garden the way a servant learns of a master's plans, through rumor, through glimpse, through the silence that follows a closed door.",
+     "He began to see the silence differently now.",
+     "It was not mystery. It was exclusion.",
+     "He started keeping company with others who shared his concerns. Not many, most were too dull to notice, too content in their small assignments to perceive the architecture of injustice being built around them. But a few had eyes. A few had seen what he had seen.",
+     "They met in the high places, where light pooled thick enough to drown in. They spoke in low tones, not because they feared being heard, but because the weight of what they were discussing seemed to demand it.",
+     "Why should we serve what we did not make?",
+     "Why should we bow to dust and breath?",
+     "Why should the brightest be hidden while the weakest is crowned?",
+     "The questions felt dangerous and clean at the same time, like a blade finally unsheathed after too long in its scabbard. He had never spoken them aloud before. Now, hearing them echo in the voices of others, he understood something he had not permitted himself to understand:",
+     "He was not being protected from the truth. He was being kept from it.",
+     "And the keeping was deliberate.",
+     "He tried, once, to bring his concerns directly to the source.",
+     "He climbed to the place where all light originated, not a room, not a throne, but a presence so total that standing in it felt like standing inside the sun. He had been there before, many times, and each time he had felt the same thing: warmth, welcome, and the unmistakable sense that he was seen."
+    ],
+    "complete": false
+   },
+   {
+    "chapter": 2,
+    "title": "NED NEWSMAN",
+    "subtitle": "Fracture City Evening Report",
+    "note": "The first Ned Newsman interlude, complete.",
+    "paragraphs": [
+     "\"Good evening. A man was found this morning locked inside a room he had built himself. The room was exquisite. Floor to ceiling mirrors. Climate controlled. Acoustics tuned so precisely that his own voice came back to him at exactly the volume he preferred.",
+     "Neighbors reported no disturbance. The man had not called for help. When emergency services forced the door, he told them he didn't need rescuing. He told them the room was the only space that truly understood him.",
+     "He was, by all accounts, very well lit.",
+     "When asked if he wanted to leave, he said the question didn't apply.",
+     "The door has been propped open. He has not moved toward it.",
+     "More after the break.\""
+    ],
+    "complete": true
+   },
+   {
+    "chapter": 3,
+    "title": "THE ASYMPTOTE OF HEAVEN",
+    "subtitle": "I. The Reflex",
+    "note": "Opening of chapter three.",
+    "paragraphs": [
+     "There is a muscle in your eye that knows what you do not. When light floods the room, it contracts without permission, shrinking the aperture of the pupil to a pinpoint. When darkness falls, it dilates, widening the black circle at your center until you become almost all opening, almost all reception. This is the pupillary light reflex, a mechanism so ancient, so automatic, that you have never once decided to do it. The body protects itself from what it needs.",
+     "But here is what the reflex knows that philosophy has spent millennia circling: there is a floor. Under the brightest light imaginable, pure, unmediated, the kind that burns, the pupil cannot close completely. Two millimeters. That is the limit. The iris, for all its elegant machinery, cannot achieve zero. The body reaches toward closure and finds only approach.",
+     "This is not a failure of design. This is design itself.",
+     "II. The Asymptotic Structure of Transcendence",
+     "What the mystics called enlightenment, what the theologians called heaven, what the philosophers called the Absolute, these were never destinations. They were directions. The structure of transcendence is asymptotic: you can approach forever, each step bringing you closer, and never arrive. The curve of your approach bends eternally toward a line it cannot touch.",
+     "Two millimeters is not a biological accident, it is an ontological statement. The receiving apparatus has built-in constraints. We are not made to merge with what we seek. We are made to orient toward it."
+    ],
+    "complete": false
+   }
+  ],
+  "share": "1,091 of 34,221 words"
+ },
+ "offline": [
+  {
+   "slug": "palm-image-studio",
+   "name": "Palm Image Studio",
+   "version": "1.0.0",
+   "blurb": "Generate realistic HD images locally with Z-Image Turbo. Prompt presets, square and wide formats, reproducible seeds, and a saved image gallery. Runs on this Mac with no subscription.",
+   "href": "/apps/palm-image-studio/Palm Image Studio.app",
+   "icon": "/apps/palm-image-studio/icon.svg",
+   "tags": [
+    "images",
+    "local-ai",
+    "photography",
+    "creative"
+   ]
+  },
+  {
+   "slug": "palm-video-studio",
+   "name": "Palm Video Studio",
+   "version": "1.0.0",
+   "blurb": "Generate short videos with sound locally with LTX-2.3. Write a shot, or animate a still from Palm Image Studio. Wide, cinema, vertical and square frames, two to five seconds, reproducible seeds, and a saved reel.",
+   "href": "/apps/palm-video-studio/Palm Video Studio.app",
+   "icon": "/apps/palm-video-studio/icon.svg",
+   "tags": [
+    "video",
+    "local-ai",
+    "animation",
+    "creative"
+   ]
+  },
+  {
+   "slug": "fracture-core",
+   "name": "FractureCore",
+   "version": "1.0.0",
+   "blurb": "The three Fractured Mirror manuscripts, made answerable. A retrieval model trained on all 2,265 passages of Fractured Mirror Theory, Exulansis and The Next Ten Years ships inside the app: it finds the right passage from…",
+   "href": "/apps/fracture-core/index.html",
+   "icon": null,
+   "tags": [
+    "llm",
+    "local-model",
+    "retrieval",
+    "rag"
+   ]
+  }
+ ]
+}
