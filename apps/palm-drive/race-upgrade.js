@@ -56,7 +56,7 @@ function solidCar(cx,cy,width,color,yaw,braking,boost){
   CTX.restore();
 }
 function shade(hex,m){const n=parseInt(hex.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*m)).toString(16).padStart(2,'0')).join('');}
-globalThis.drawPlayer=function(){solidCar(W/2+G.lean*32,H*.845+G.bounce*3,215,'#ef398c',limit(G.driftYaw+G.steer*.14,-.55,.55),K.ArrowDown||K.KeyS||K.KeyX,G.boost);};
+globalThis.drawPlayer=function(){solidCar(W/2+G.lean*32,H*.845+G.bounce*3,215,(window.PD_PAINT||'#ef398c'),limit(G.driftYaw+G.steer*.14,-.55,.55),K.ArrowDown||K.KeyS||K.KeyX,G.boost);};
 globalThis.drawCar=function(x,y,scale,col,fog,offset){const w=Math.min(W*1.15,1050*scale);if(w<2)return;CTX.save();CTX.globalAlpha=1-fog*.8;solidCar(x,y-w*.11,w,col,limit((offset-G.playerX)*.17,-.4,.4),false,0);CTX.restore();};
 const hud=globalThis.drawHUD;
 globalThis.drawHUD=function(){

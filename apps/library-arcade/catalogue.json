@@ -35,8 +35,8 @@
     {
      "slug": "palm-drive",
      "name": "Palm Drive",
-     "version": "3.1.0",
-     "blurb": "Pseudo-3D arcade racer in the Pole Position / OutRun lineage. Four circuits with their own skies, six named rivals with distinct racecraft (blocking, slipstreaming, late-race pace, punishing your mistakes), three…",
+     "version": "4.0.0",
+     "blurb": "Pseudo-3D arcade racer in the Pole Position / OutRun lineage. Five circuits including Oredor Pass in the snow, six named rivals with their own racecraft, a championship narrated by Newsman Ned, Time Trial against your…",
      "href": "/apps/palm-drive/index.html",
      "icon": "/apps/palm-drive/icon.png",
      "tags": [
