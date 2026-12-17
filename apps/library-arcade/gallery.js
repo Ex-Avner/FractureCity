@@ -45,7 +45,7 @@ function lobby(){
 
 function arcade(){const w=wing('arcade');
  const off=(cat.offline||[]).filter(Boolean).map(o=>`<div class="placard"><b>${esc(o.name)}</b><span>${esc(o.blurb)}</span><em>Desktop only · Present Palm</em></div>`).join('');
- return head(w)+holiday()+divider('Cabinets')+`<div class="grid">${w.cards.map(c=>cabinet(c)).join('')}</div>`+(off?divider('In the back room')+`<div class="placards">${off}</div>`:'')}
+ return head(w)+divider('Cabinets')+`<div class="grid">${w.cards.map(c=>cabinet(c)).join('')}</div>`+(off?divider('In the back room')+`<div class="placards">${off}</div>`:'')}
 
 function stacks(){const w=wing('stacks'),b=cat.book,open=new Set(b.excerpts.map(e=>e.chapter));const c=card();
  const ex=b.excerpts.map((e,i)=>`<button class="btn${c.read['ch'+e.chapter]?'':' solid'}" data-read="${i}">${esc(e.chapter+'. '+e.title.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()))}${c.read['ch'+e.chapter]?' ◆':''}</button>`).join('');

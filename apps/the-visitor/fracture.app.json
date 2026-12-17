@@ -1,28 +1,31 @@
 {
   "slug": "the-visitor",
   "name": "The Visitor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "icon": "icon.png",
   "entry": "index.html",
   "runtime": "html5",
-  "description": "Once a day, at your set time, a stranger arrives at your apartment door in Fracture City. You have 15 minutes. Let them in, talk through the door, lie, help, or send them away. Your decisions accumulate — your apartment fills with the evidence of who you've been. Painterly AI-rendered scenes. Daily ritual.",
+  "description": "Once a night a stranger knocks at apartment 4C. Open the door, talk through it, or stay quiet. Ten visitors from the edges of the Fracture City mystery, each with branching conversations, things they leave behind and clues for your case wall. Every player gets the same visitor each night; night shifts let you keep listening.",
   "inputs": [
     {
       "type": "tot.profile.v1",
-      "description": "Optional. Your own Coherence Assessment profile shapes who comes to your door."
-    },
-    {
-      "type": "character.identity.v1",
-      "description": "Optional. Pre-forged characters can appear as visitors instead of fully procedural ones."
+      "description": "Optional. Reserved: your Coherence Assessment profile may shape who comes to your door."
     }
   ],
   "outputs": [
     {
       "type": "visit.log.v1",
-      "description": "Record of each visit — visitor, your choices, what they wanted, what was left behind."
+      "description": "Record of each visit: visitor, whether you opened the door, what was said at the end, the clue and keepsake you kept."
     }
   ],
-  "tags": ["game", "narrative", "daily", "fracture-city", "ai-rendered", "ritual", "single-player"],
+  "tags": [
+    "game",
+    "narrative",
+    "daily",
+    "fracture-city",
+    "mystery",
+    "single-player"
+  ],
   "author": "Present Palm",
   "license": "personal-use",
   "window_width": 1280,

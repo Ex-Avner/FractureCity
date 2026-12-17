@@ -171,8 +171,8 @@
     {
      "slug": "the-visitor",
      "name": "The Visitor",
-     "version": "0.1.0",
-     "blurb": "Once a day, at your set time, a stranger arrives at your apartment door in Fracture City. You have 15 minutes. Let them in, talk through the door, lie, help, or send them away.",
+     "version": "1.0.0",
+     "blurb": "Once a night a stranger knocks at apartment 4C. Open the door, talk through it, or stay quiet.",
      "href": "/apps/the-visitor/index.html",
      "icon": "/apps/the-visitor/icon.png",
      "tags": [
