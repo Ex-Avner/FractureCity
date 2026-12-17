@@ -145,7 +145,7 @@ if(u.pathname==='/api/resident-life'){
 }
 if(u.pathname==='/api/classics/search'&&req.method==='GET'){rate('classics:'+clientIp(req),120,60000);return json(res,await classics.search(clean(u.searchParams.get('q'),120),clean(u.searchParams.get('lang')||'en',8)))}
 if(u.pathname.startsWith('/api/classics/book/')&&req.method==='GET'){rate('classics-book:'+clientIp(req),30,60000);return json(res,await classics.book(u.pathname.slice(19)))}
-if(u.pathname==='/api/news'&&req.method==='GET'){rate('news:'+clientIp(req),90,60000);return json(res,await news.read())}
+if(u.pathname==='/api/news'&&req.method==='GET'){rate('news:'+clientIp(req),90,60000);return json(res,await news.read(u.searchParams.get('scope')==='all'?'all':''))}
 if(u.pathname==='/api/events'&&req.method==='GET'){const {r,p}=auth(req);p.stream?.end();res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Accel-Buffering':'no'});p.stream=res;p.seen=now();req.on('close',()=>{if(p.stream===res){p.stream=null;p.seen=now()}});publish(r);return}
 if(u.pathname==='/api/account/me'&&req.method==='GET'){const a=account(req);return json(res,{account:a,rooms:store.recent(a.id)})}
 if(u.pathname==='/api/common-challenge'&&req.method==='GET'){const a=account(req);rate('challenge-read:'+a.id,30,60000);return json(res,challenge.snapshot(a.id))}

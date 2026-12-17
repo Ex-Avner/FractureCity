@@ -10,7 +10,8 @@ const WINGS=[
  {id:'library',glyph:'▤',line:'Seventy thousand books, searchable'},
  {id:'stacks',glyph:'❦',line:'The book, read in the building'},
  {id:'school',glyph:'△',line:'Free College, graded by the city'},
- {id:'newsroom',glyph:'◉',line:'FCN and the outside wire'}];
+ {id:'newsroom',glyph:'◉',line:'The world, then FCN'},
+ {id:'goodnews',glyph:'☀',line:'Only things that went right'}];
 let cat=null,wire=null;
 
 /* ◆ Library card */
@@ -60,17 +61,6 @@ function readExcerpt(i){const e=cat.book.excerpts[i],slot=$('#reader-slot');if(!
 function school(){const w=wing('school');
  const courses=(w.courses||[]).map(c=>{const open=c.status==='open';return `<article class="course ${open?'':'preparing'}"><div class="code">${esc(c.id)}</div><div><h3>${esc(c.title||c.id)}</h3><p>${esc(c.text||'')}</p>${c.units?`<ol>${c.units.map(u=>`<li>${esc(u)}</li>`).join('')}</ol>`:''}</div><div>${open?`<a class="btn solid" href="${esc(c.href)}">Enroll</a>`:'<span class="state">In preparation</span>'}</div></article>`}).join('');
  return head(w)+divider('Course catalogue')+courses+divider('Placement')+`<div class="grid">${w.cards.map(c=>cabinet(c,'Take the assessment')).join('')}</div>`}
-
-function newsroom(){const w=wing('newsroom');
- return head(w)+`<div class="masthead"><b>Fracture City News</b><span>Ned Newsman · anchor · since the mirror cracked</span></div><section class="news"><div><div class="divider">FCN cabinets</div><div class="grid">${w.cards.map(c=>cabinet(c,'Go live')).join('')}</div></div><div><div class="divider">The outside wire</div><ul class="wire" id="wire"><li class="empty">Pulling the wire…</li></ul></div></section>`}
-
-const NED=['Ned has questions.','Ned is reading this one twice.','Ned says this is real, probably.','Ned would like a word.','Ned has seen this before.','Ned is not allowed to comment.'];
-async function loadWire(){const el=$('#wire');if(!el)return;const src=wing('newsroom').wire;
- try{if(!wire){const r=await fetch(src,{credentials:'same-origin'});if(!r.ok)throw Error(r.status);wire=await r.json()}
-  const items=(wire.items||[]).slice(0,14);
-  if(!items.length){el.innerHTML='<li class="empty">The wire is quiet. The outlets have not answered yet.</li>';return}
-  el.innerHTML=items.map((it,i)=>{let host='';try{const u=new URL(it.url);if(!/^https?:$/.test(u.protocol))return'';host=u.href}catch{return''}const d=it.published?new Date(it.published):null;return `<li><a href="${esc(host)}" target="_blank" rel="noopener nofollow">${esc(it.title)}</a><small>${esc(it.source||'')}${it.topic?' · '+esc(it.topic):''}${d&&!isNaN(d)?' · '+esc(d.toLocaleDateString()):''}${i%4===0?` · <span class="nedsays">${esc(NED[(i/4)%NED.length|0])}</span>`:''}</small></li>`}).join('')}
- catch{el.innerHTML='<li class="empty">The wire runs only on the online building. Open the Library Arcade from the Fracture City server to read it.</li>'}}
 
 /* ◆ Cabinet */
 const cab=$('#cabinet'),frame=$('#cab-frame');let lastFocus=null;
@@ -134,15 +124,53 @@ async function readBook(id,ch){const room=$('#reader-room');let b;
 function recentRow(){const p=savedPos(),list=Object.entries(p).sort((a,b)=>b[1].t-a[1].t).slice(0,6);if(!list.length)return'';
  return divider('Keep reading')+`<div class="spines">${list.map(([id,v])=>`<a class="spine" href="#library/book/${+id}" style="--h:${(id*47)%360}"><b>${esc(v.title)}</b><span>${esc(v.author||'')} · ch. ${v.ch+1}</span></a>`).join('')}</div>`}
 
+/* ◆ Newsroom and Good News: one wire, split by kind. */
+const NED=['Ned has questions.','Ned is reading this one twice.','Ned would like a word.','Ned has seen this before.','Ned is not allowed to comment.','Ned is taking notes.'];
+const GOOD=['Something went right today.','Pass it on.','Proof the day is not all one thing.','Read this one slowly.'];
+let wireAt=0;
+async function getWire(){if(wire&&Date.now()-wireAt<300000)return wire;const r=await fetch(wing('newsroom').wire,{credentials:'same-origin'});if(!r.ok)throw Error(r.status);wire=await r.json();wireAt=Date.now();return wire}
+function safeUrl(u){try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}}
+function ago(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hr ago';const d=Math.round(h/24);return d===1?'yesterday':d+' days ago'}
+const today=()=>new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function story(it,cls,aside){const u=safeUrl(it.url);if(!u)return'';return `<article class="${cls}"><span class="kicker">${esc(it.source)}${it.topic&&it.topic!=='Good news'?' · '+esc(it.topic):''}</span><h3><a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(it.title)}</a></h3><span class="meta">${esc(ago(it.published))}${aside?` · <em>${esc(aside)}</em>`:''}</span></article>`}
+function ticker(items){const t=items.slice(0,12).map(i=>`<span>◆ ${esc(i.title)}</span>`).join('');return `<div class="ticker" aria-hidden="true"><div class="track">${t}${t}</div></div>`}
+function newsroom(){const w=wing('newsroom');
+ return `<div class="paper"><div class="dateline"><span>${esc(today())}</span><span class="live">● On the wire</span><span>Fracture City Edition</span></div>
+ <div class="masthead"><b>The Outside Wire</b><span>Real news from outside the city · read by Ned Newsman</span></div>
+ <div id="front"><p class="empty">Pulling the wire…</p></div></div>
+ ${divider('FCN · The back studio')}<p class="lnote">Fracture City News. Ned's own broadcasts, played as cabinets.</p><div class="grid">${w.cards.map(c=>cabinet(c,'Go live')).join('')}</div><div id="wire-credits"></div>`}
+async function loadNews(){const el=$('#front');if(!el)return;
+ try{const d=await getWire();const items=(d.items||[]).filter(i=>i.kind!=='good'&&safeUrl(i.url));
+  if(!items.length){el.innerHTML='<p class="empty">The wire is quiet. The outlets have not answered yet.</p>';return}
+  const wireFirst=[...items.filter(i=>i.kind==='wire'),...items.filter(i=>i.kind!=='wire')];
+  const lead=wireFirst[0],seconds=wireFirst.slice(1,5),used=new Set([lead,...seconds]);
+  const topics={};for(const i of items){if(used.has(i))continue;(topics[i.topic||'More']??=[]).push(i)}
+  const cols=Object.entries(topics).sort((a,b)=>b[1][0].published-a[1][0].published).slice(0,6);
+  el.innerHTML=ticker(items)+`<section class="front"><div class="leadcol">${story(lead,'lead',NED[0])}</div><div class="seconds">${seconds.map((s,i)=>story(s,'second',i===1?NED[1+i%4]:'')).join('')}</div></section>
+  <section class="columns">${cols.map(([t,list])=>`<div class="col"><h4>${esc(t)}</h4>${list.slice(0,4).map(s=>story(s,'brief','')).join('')}</div>`).join('')}</section>`;
+  credits(items)}
+ catch{el.innerHTML='<p class="empty">The wire runs only on the online building. Open the Library Arcade from the Fracture City server to read it.</p>'}}
+function credits(items){const c=$('#wire-credits');if(!c||!items.length)return;
+ const names=[...new Set(items.map(x=>x.source))];c.innerHTML=`<p class="lsource">Headlines link to their publishers: ${names.map(esc).join(' · ')}. Each story belongs to its outlet.</p>`}
+function goodnews(){const w=wing('goodnews');
+ return `<div class="sunrise" aria-hidden="true"></div><div class="wing-head good"><h1>${esc(w.name)}</h1><p>${esc(w.plaque)}</p></div><div id="goodfront"><p class="empty">Gathering good things…</p></div><div id="wire-credits"></div>`}
+async function loadGood(){const el=$('#goodfront');if(!el)return;
+ try{const d=await getWire();const items=(d.items||[]).filter(i=>i.kind==='good'&&safeUrl(i.url));
+  if(!items.length){el.innerHTML='<p class="empty">No good news has come in yet. Check back in a little while.</p>';return}
+  const [lead,...rest]=items;
+  el.innerHTML=`<section class="goodlead">${story(lead,'lead',GOOD[new Date().getDate()%GOOD.length])}</section><section class="goodgrid">${rest.slice(0,15).map((s,i)=>story(s,'goodcard c'+(i%4),'')).join('')}</section>`;
+  credits(items)}
+ catch{el.innerHTML='<p class="empty">Good news arrives only on the online building. Open the Library Arcade from the Fracture City server.</p>'}}
+
 /* ◆ Router */
-const ROOMS={lobby,arcade,stacks,school,newsroom,library:()=>libraryRoom(SUB)};let SUB=[];
+const ROOMS={lobby,arcade,stacks,school,newsroom,goodnews,library:()=>libraryRoom(SUB)};let SUB=[];
 function render(){const parts=(location.hash.slice(1)||'lobby').split('/'),id=parts[0];SUB=parts.slice(1);const room=ROOMS[id]?id:'lobby';
  if(room!=='lobby')stamp('wings',room);
  document.querySelectorAll('.doors a').forEach(a=>a.classList.toggle('on',a.dataset.wing===room));
  const hall=$('#hall');hall.innerHTML=ROOMS[room]();
  document.title=(room==='lobby'?'':(wing(room)?.name||'')+' · ')+'The Library Arcade · Fracture City';
- if(room==='newsroom')loadWire();if(room==='library')libraryAfter(SUB)}
+ if(room==='newsroom')loadNews();if(room==='goodnews')loadGood();if(room==='library')libraryAfter(SUB)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);return}const r=e.target.closest('[data-read]');if(r)readExcerpt(+r.dataset.read)});
-addEventListener('hashchange',()=>{render();$('#hall').focus({preventScroll:true});scrollTo({top:$('.doors').offsetTop-10,behavior:'smooth'})});
+addEventListener('hashchange',()=>{render();$('#hall').focus({preventScroll:true});const top=$('#hall').offsetTop-70;if(scrollY>top)scrollTo({top,behavior:'smooth'})});
 fetch(BASE+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(c=>{cat=c;render()}).catch(()=>{$('#hall').innerHTML='<p class="loading">The catalogue did not load. Run python3 _build/build-gallery.py and reload.</p>'});
 })();

@@ -27,3 +27,11 @@ The web front door. Served at `/` by `server/server.cjs`. The old districts page
 - The full book is still public at `/apps/works/data/book.json`, because the city's Common Ground library reads it there. Excerpts in the Stacks mean nothing while that stays open.
 - The School lists four courses as in preparation. Building them needs the course registry described in `HANDOFF-2026-11-13.md`.
 - `server/main-beta.test.cjs` has one failing check (403 where 200 is expected). It fails the same way without this change.
+
+## 0.3.0 · Newsroom, Good News, style pass
+- `server/news-feed.cjs` gained five sources with a `kind`: BBC World, NPR News, NPR Science (`wire`), Good News Network, Positive News (`good`). Headline and link only.
+- `/api/news` without `?scope=all` still returns only the original four sources, so residents in the city do not quote hard world news. The gallery asks for `?scope=all`.
+- Newsroom is a broadsheet: dateline, ticker, lead story, four seconds, topic columns. FCN cabinets moved to the back studio.
+- `#goodnews` tab reads only `kind: good`.
+- Tabs are a sticky bar with icons. Rooms fade in. Motion stops under reduced-motion settings.
+- Feed URLs were checked against public feed directories, not fetched; a dead feed shows as missing, nothing breaks.

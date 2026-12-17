@@ -187,8 +187,8 @@
   {
    "id": "newsroom",
    "name": "The Newsroom",
-   "plaque": "Fracture City News on one wall. The outside wire on the other. Ned reads both.",
-   "wire": "/api/news",
+   "plaque": "The outside world on the front page. Fracture City News in the back studio.",
+   "wire": "/api/news?scope=all",
    "cards": [
     {
      "slug": "breaking-ned",
@@ -217,6 +217,13 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goodnews",
+   "name": "The Good News",
+   "plaque": "Only things that went right. Refreshed through the day.",
+   "wire": "/api/news?scope=all",
+   "cards": []
   },
   {
    "id": "library",
