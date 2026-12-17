@@ -35,6 +35,7 @@
       "name": "The Arcade",
       "plaque": "Cabinets from the Present Palm. Every machine runs in the browser. Saves stay on this device.",
       "items": [
+        "light-sleigh",
         "chainfire",
         "palm-drive",
         "wrong-floor",
@@ -228,5 +229,13 @@
     "essays",
     "works",
     "fracture-city-signal"
-  ]
+  ],
+  "seasonal": {
+    "slug": "light-sleigh",
+    "from": "12-01",
+    "to": "01-06",
+    "eyebrow": "Holiday cabinet · new tonight",
+    "label": "Fly the sleigh",
+    "greeting": "Season's greetings from Fracture City"
+  }
 }

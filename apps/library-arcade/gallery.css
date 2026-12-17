@@ -197,3 +197,34 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media (max-width:820px){.front{grid-template-columns:1fr}.leadcol{padding-right:0;border-right:0;border-bottom:1px solid rgba(216,179,106,.25);padding-bottom:16px}.seconds{padding-left:0}.col{border-left:0;padding:0}.doors{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}.doors a{flex:0 0 auto;padding:10px 12px}}
 @media (prefers-reduced-motion:reduce){.ticker .track,#hall>*,.dateline .live{animation:none!important}}
 main{position:relative}
+/* ◆ Christmas (body.xmas, Dec 1 to Jan 6) */
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:40}
+.snowfall[hidden]{display:none}
+.xmas .facade{background:radial-gradient(ellipse at 50% 120%,rgba(200,32,44,.22),transparent 60%),linear-gradient(var(--plum),var(--plum2))}
+.xmas .marquee:before{content:'❄'}.xmas .marquee:after{content:'❄'}
+.xmas .doors{border-bottom:0}
+.xmas .doors:after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:12px;pointer-events:none;
+ background:radial-gradient(circle,#ff4a5a 0 3px,transparent 3.5px) 0 0/48px 12px,radial-gradient(circle,#7dff9a 0 3px,transparent 3.5px) 16px 0/48px 12px,radial-gradient(circle,#ffd24a 0 3px,transparent 3.5px) 32px 0/48px 12px;
+ animation:twinkle 1.6s steps(2) infinite}
+@keyframes twinkle{50%{filter:brightness(.55)}}
+.xmas .doors a.on{background:linear-gradient(180deg,#5a1622,var(--ink))}
+.holiday{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:4px 0 30px;padding:34px 28px 26px;border-radius:30px 30px 8px 8px;border:2px solid #c8202c;
+ background:radial-gradient(circle at 20% 30%,rgba(255,210,74,.18),transparent 50%),linear-gradient(135deg,#3a0f1e,#1b0d24 60%,#0f2a22);box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.03)}
+.bulbs{position:absolute;left:18px;right:18px;top:-8px;display:flex;justify-content:space-between;pointer-events:none}
+.bulbs:before{content:'';position:absolute;left:0;right:0;top:4px;height:2px;background:#1a3a24}
+.bulbs i{position:relative;width:10px;height:14px;border-radius:50% 50% 45% 45%;background:#ff4a5a;box-shadow:0 0 12px #ff4a5a;animation:twinkle 1.4s steps(2) infinite}
+.bulbs i:nth-child(3n+2){background:#7dff9a;box-shadow:0 0 12px #7dff9a;animation-delay:.47s}
+.bulbs i:nth-child(3n){background:#ffd24a;box-shadow:0 0 12px #ffd24a;animation-delay:.94s}
+.hol-screen{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(255,210,74,.4);background:linear-gradient(#0e0828,#3d1d63 60%,#7a2f6e)}
+.hol-screen img{width:46%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.hol-snow{position:absolute;inset:0;background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/34px 34px,radial-gradient(circle,#fff9 1px,transparent 1.5px) 17px 11px/26px 26px;animation:fall 6s linear infinite;opacity:.7}
+@keyframes fall{to{background-position:0 340px,17px 271px}}
+.hol-copy .eyebrow{color:#ff8a8a}
+.hol-copy h2{margin:6px 0 10px;font-weight:normal;font-size:clamp(32px,4.4vw,52px);line-height:1.02;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,#fff3c9,#ffd24a 60%,#e0823a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hol-copy p{color:var(--bone);opacity:.85;margin:0 0 16px}
+.holiday .btn.solid{background:linear-gradient(180deg,#ff6a6a,#c8202c);color:#fff;font-size:15px;padding:13px 24px}
+.hol-best{color:var(--gold2);font-size:14px;font-style:italic}
+.snowtoggle{font:inherit;font-size:13px;margin:0 10px 8px 0;padding:7px 14px;border-radius:999px;border:1px solid rgba(216,179,106,.4);background:transparent;color:var(--gold2);cursor:pointer}
+@media (max-width:820px){.holiday{grid-template-columns:1fr;padding:28px 18px 20px}.bulbs i:nth-child(n+14){display:none}}
+@media (prefers-reduced-motion:reduce){.bulbs i,.xmas .doors:after,.hol-screen img,.hol-snow{animation:none!important}}

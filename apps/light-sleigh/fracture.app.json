@@ -1,0 +1,16 @@
+{
+  "slug": "light-sleigh",
+  "name": "The Light Sleigh",
+  "version": "2.0.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "runtime": "html5",
+  "description": "One-button Christmas arcade over Fracture City. Hold to fly Santa's sleigh, catch letters falling off neon signs before the city keeps the typo, skim chimneys to deliver presents, and dodge rooftops, antennas and FCN drones across five districts to Mount Oredor.",
+  "inputs": [],
+  "outputs": [],
+  "tags": ["arcade", "game", "touch", "christmas", "one-button", "fracture-city"],
+  "author": "Present Palm",
+  "license": "personal-use",
+  "window_width": 1000,
+  "window_height": 800
+}

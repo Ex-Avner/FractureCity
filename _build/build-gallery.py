@@ -124,6 +124,13 @@ def main():
                    'buy_url': b.get('buy_url', ''), 'buy_label': b.get('buy_label', ''), 'excerpts': ex,
                    'share': f'{shown:,} of {words:,} words'}
     out['offline'] = [app_card(s, problems) for s in w.get('offline', [])]
+    sea = w.get('seasonal')
+    if sea:
+        c = app_card(sea['slug'], problems)
+        if c:
+            c.update({k: v for k, v in sea.items() if k != 'slug'})
+            c['blurb'] = first_sentences(load(os.path.join(APPS, sea['slug'], 'fracture.app.json'))['description'], 320)
+        out['seasonal'] = c
 
     with open(os.path.join(GAL, 'catalogue.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

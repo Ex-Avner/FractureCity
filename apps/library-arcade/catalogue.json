@@ -6,6 +6,20 @@
    "plaque": "Cabinets from the Present Palm. Every machine runs in the browser. Saves stay on this device.",
    "cards": [
     {
+     "slug": "light-sleigh",
+     "name": "The Light Sleigh",
+     "version": "2.0.0",
+     "blurb": "One-button Christmas arcade over Fracture City. Hold to fly Santa's sleigh, catch letters falling off neon signs before the city keeps the typo, skim chimneys to deliver presents, and dodge rooftops, antennas and FCN…",
+     "href": "/apps/light-sleigh/index.html",
+     "icon": "/apps/light-sleigh/icon.svg",
+     "tags": [
+      "arcade",
+      "game",
+      "touch",
+      "christmas"
+     ]
+    },
+    {
      "slug": "chainfire",
      "name": "Chainfire",
      "version": "4.0.0",
@@ -580,5 +594,24 @@
     "rag"
    ]
   }
- ]
+ ],
+ "seasonal": {
+  "slug": "light-sleigh",
+  "name": "The Light Sleigh",
+  "version": "2.0.0",
+  "blurb": "One-button Christmas arcade over Fracture City. Hold to fly Santa's sleigh, catch letters falling off neon signs before the city keeps the typo, skim chimneys to deliver presents, and dodge rooftops, antennas and FCN drones across five districts to Mount Oredor.",
+  "href": "/apps/light-sleigh/index.html",
+  "icon": "/apps/light-sleigh/icon.svg",
+  "tags": [
+   "arcade",
+   "game",
+   "touch",
+   "christmas"
+  ],
+  "from": "12-01",
+  "to": "01-06",
+  "eyebrow": "Holiday cabinet · new tonight",
+  "label": "Fly the sleigh",
+  "greeting": "Season's greetings from Fracture City"
+ }
 }

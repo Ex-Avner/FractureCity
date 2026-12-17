@@ -35,3 +35,9 @@ The web front door. Served at `/` by `server/server.cjs`. The old districts page
 - `#goodnews` tab reads only `kind: good`.
 - Tabs are a sticky bar with icons. Rooms fade in. Motion stops under reduced-motion settings.
 - Feed URLs were checked against public feed directories, not fetched; a dead feed shows as missing, nothing breaks.
+
+## 0.4.0 · Christmas and The Light Sleigh
+- `apps/light-sleigh/`: The Light Sleigh 2.0. One-button Christmas arcade. First cabinet in the Arcade.
+- Fixed from the original upload: Google Fonts removed (blocked by the server CSP), roundRect fallback for iOS under 16, neon signs cached per state instead of glowing per letter per frame, Space no longer double-starts a run, pause hides input properly.
+- Added: five districts with their own skies and a bonus per district, a sack that fills from presents and empties down chimneys, star shield, hot cocoa slow time, milk and cookies extra life, three random missions per run, local top five.
+- `wings.json` `seasonal` block: from `12-01` to `01-06` the site gets snowfall, tab lights, a greeting and a Holiday cabinet at the top of the Lobby and Arcade. Outside those dates nothing shows. `?season=xmas` forces it, `?season=off` hides it. Visitors can switch snow off; the choice is saved on the device.

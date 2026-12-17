@@ -35,6 +35,7 @@ function lobby(){
  const stamps=WINGS.map(d=>`<span class="${c.wings[d.id]?'got':''}">${esc(d.id)}</span>`).join('');
  const plays=Object.keys(c.plays).length,reads=Object.keys(c.read).length;
  return `
+ ${holiday()}
  ${h?`<section class="headline"><div class="screen">${h.icon?`<img src="${esc(h.icon)}" alt="">`:''}</div><div><span class="eyebrow">Headline exhibit · v${esc(h.version)}</span><h2>${esc(h.name)}</h2><p>${esc(h.blurb)}</p><div class="row"><a class="btn solid" href="${esc(h.href)}">${esc(h.label)}</a><a class="btn" href="${esc(h.join_href)}">${esc(h.join_label)}</a></div></div></section>`:''}
  ${divider('The wings')}
  <nav class="wings" aria-label="Wings of the building">${doors}</nav>
@@ -44,7 +45,7 @@ function lobby(){
 
 function arcade(){const w=wing('arcade');
  const off=(cat.offline||[]).filter(Boolean).map(o=>`<div class="placard"><b>${esc(o.name)}</b><span>${esc(o.blurb)}</span><em>Desktop only · Present Palm</em></div>`).join('');
- return head(w)+divider('Cabinets')+`<div class="grid">${w.cards.map(c=>cabinet(c)).join('')}</div>`+(off?divider('In the back room')+`<div class="placards">${off}</div>`:'')}
+ return head(w)+holiday()+divider('Cabinets')+`<div class="grid">${w.cards.map(c=>cabinet(c)).join('')}</div>`+(off?divider('In the back room')+`<div class="placards">${off}</div>`:'')}
 
 function stacks(){const w=wing('stacks'),b=cat.book,open=new Set(b.excerpts.map(e=>e.chapter));const c=card();
  const ex=b.excerpts.map((e,i)=>`<button class="btn${c.read['ch'+e.chapter]?'':' solid'}" data-read="${i}">${esc(e.chapter+'. '+e.title.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()))}${c.read['ch'+e.chapter]?' ◆':''}</button>`).join('');
@@ -64,8 +65,8 @@ function school(){const w=wing('school');
 
 /* ◆ Cabinet */
 const cab=$('#cabinet'),frame=$('#cab-frame');let lastFocus=null;
-function play(slug){const c=find(slug);if(!c)return;stamp('plays',slug);lastFocus=document.activeElement;$('#cab-name').textContent=c.name;$('#cab-full').href=c.href;frame.src=c.href;cab.hidden=false;document.body.style.overflow='hidden';radioPause();setTimeout(()=>frame.focus(),50)}
-function closeCab(){if(cab.hidden)return;frame.src='about:blank';cab.hidden=true;document.body.style.overflow='';render();lastFocus?.focus?.()}
+function play(slug){const c=find(slug);if(!c)return;stamp('plays',slug);lastFocus=document.activeElement;$('#cab-name').textContent=c.name;$('#cab-full').href=c.href;frame.src=c.href;cab.hidden=false;document.body.style.overflow='hidden';radioPause();snowStop();setTimeout(()=>frame.focus(),50)}
+function closeCab(){if(cab.hidden)return;frame.src='about:blank';cab.hidden=true;document.body.style.overflow='';render();snowStart();lastFocus?.focus?.()}
 $('#cab-close').onclick=closeCab;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cab.hidden)closeCab()});
 
@@ -162,6 +163,31 @@ async function loadGood(){const el=$('#goodfront');if(!el)return;
   credits(items)}
  catch{el.innerHTML='<p class="empty">Good news arrives only on the online building. Open the Library Arcade from the Fracture City server.</p>'}}
 
+/* ◆ Season: Christmas runs from the catalogue's from/to (MM-DD, wraps the new year).
+   ?season=xmas forces it for testing; ?season=off hides it. */
+function inSeason(){const s=cat&&cat.seasonal;if(!s)return false;const q=new URLSearchParams(location.search).get('season');if(q==='xmas')return true;if(q==='off')return false;
+ const d=new Date(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return s.from<=s.to?(md>=s.from&&md<=s.to):(md>=s.from||md<=s.to)}
+function holiday(){const s=cat.seasonal;if(!s||!document.body.classList.contains('xmas'))return'';
+ return `<section class="holiday"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(26)}</div><div class="hol-screen"><img src="${esc(s.icon)}" alt=""><span class="hol-snow" aria-hidden="true"></span></div><div class="hol-copy"><span class="eyebrow">${esc(s.eyebrow)}</span><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p><div class="row"><button class="btn solid" data-play="${esc(s.slug)}">${esc(s.label)}</button><span class="hol-best" id="hol-best"></span></div></div></section>`}
+function holidayBest(){const el=$('#hol-best');if(!el)return;try{const b=+JSON.parse(localStorage.getItem('lightsleigh_best')||'0');if(b)el.textContent='Your best on this device: '+b.toLocaleString()}catch{}}
+let snowOn=true;try{snowOn=localStorage.getItem('fc-snow')!=='off'}catch{}
+const snowCv=document.createElement('canvas');snowCv.className='snowfall';snowCv.setAttribute('aria-hidden','true');
+let flakes=[],snowRaf=0;
+function snowStart(){if(snowRaf||!snowOn||!document.body.classList.contains('xmas')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!snowCv.isConnected)document.body.appendChild(snowCv);snowCv.hidden=false;
+ const fitS=()=>{snowCv.width=innerWidth;snowCv.height=innerHeight;const n=Math.min(110,Math.round(innerWidth*innerHeight/14000));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,s:Math.random()*.6+.3,w:Math.random()*6}))};
+ fitS();addEventListener('resize',fitS);const g=snowCv.getContext('2d');let last=performance.now();
+ const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;g.clearRect(0,0,snowCv.width,snowCv.height);g.fillStyle='rgba(255,255,255,.8)';
+  for(const f of flakes){f.y+=f.s*40*dt;f.x+=Math.sin(now/1500+f.w)*12*dt;if(f.y>snowCv.height+4){f.y=-4;f.x=Math.random()*snowCv.width}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}
+  if(snowRaf)snowRaf=requestAnimationFrame(tick)};
+ snowRaf=requestAnimationFrame(tick)}
+function snowStop(){if(snowRaf)cancelAnimationFrame(snowRaf);snowRaf=0;snowCv.hidden=true}
+function seasonSetup(){if(!inSeason())return;document.body.classList.add('xmas');
+ const eb=$('.marquee .eyebrow');if(eb&&cat.seasonal.greeting)eb.textContent=cat.seasonal.greeting;
+ const b=document.createElement('button');b.className='snowtoggle';b.type='button';const lab=()=>b.textContent='❄ Snow: '+(snowOn?'on':'off');lab();
+ b.onclick=()=>{snowOn=!snowOn;try{localStorage.setItem('fc-snow',snowOn?'on':'off')}catch{}lab();snowOn?snowStart():snowStop()};
+ $('.foot').prepend(b);snowStart()}
+
 /* ◆ Router */
 const ROOMS={lobby,arcade,stacks,school,newsroom,goodnews,library:()=>libraryRoom(SUB)};let SUB=[];
 function render(){const parts=(location.hash.slice(1)||'lobby').split('/'),id=parts[0];SUB=parts.slice(1);const room=ROOMS[id]?id:'lobby';
@@ -169,8 +195,8 @@ function render(){const parts=(location.hash.slice(1)||'lobby').split('/'),id=pa
  document.querySelectorAll('.doors a').forEach(a=>a.classList.toggle('on',a.dataset.wing===room));
  const hall=$('#hall');hall.innerHTML=ROOMS[room]();
  document.title=(room==='lobby'?'':(wing(room)?.name||'')+' · ')+'The Library Arcade · Fracture City';
- if(room==='newsroom')loadNews();if(room==='goodnews')loadGood();if(room==='library')libraryAfter(SUB)}
+ holidayBest(); if(room==='newsroom')loadNews();if(room==='goodnews')loadGood();if(room==='library')libraryAfter(SUB)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);return}const r=e.target.closest('[data-read]');if(r)readExcerpt(+r.dataset.read)});
 addEventListener('hashchange',()=>{render();$('#hall').focus({preventScroll:true});const top=$('#hall').offsetTop-70;if(scrollY>top)scrollTo({top,behavior:'smooth'})});
-fetch(BASE+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(c=>{cat=c;render()}).catch(()=>{$('#hall').innerHTML='<p class="loading">The catalogue did not load. Run python3 _build/build-gallery.py and reload.</p>'});
+fetch(BASE+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(c=>{cat=c;seasonSetup();render()}).catch(()=>{$('#hall').innerHTML='<p class="loading">The catalogue did not load. Run python3 _build/build-gallery.py and reload.</p>'});
 })();
