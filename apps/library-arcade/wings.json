@@ -5,9 +5,21 @@
     "buy_url": "",
     "buy_label": "Get the book · pay what you can",
     "excerpts": [
-      {"chapter": 1, "paragraphs": 30, "note": "Opening of chapter one. The whole chapter is playable as The Light Bearer."},
-      {"chapter": 2, "paragraphs": 99, "note": "The first Ned Newsman interlude, complete."},
-      {"chapter": 3, "paragraphs": 6, "note": "Opening of chapter three."}
+      {
+        "chapter": 1,
+        "paragraphs": 30,
+        "note": "Opening of chapter one. The whole chapter is playable as The Light Bearer."
+      },
+      {
+        "chapter": 2,
+        "paragraphs": 99,
+        "note": "The first Ned Newsman interlude, complete."
+      },
+      {
+        "chapter": 3,
+        "paragraphs": 6,
+        "note": "Opening of chapter three."
+      }
     ]
   },
   "headline": {
@@ -23,41 +35,191 @@
       "name": "The Arcade",
       "plaque": "Cabinets from the Present Palm. Every machine runs in the browser. Saves stay on this device.",
       "items": [
-        "chainfire", "palm-drive", "wrong-floor", "fractured-mirror", "outgrow", "toilet-heads",
-        "bad-weather", "coherence-game", "still-human", "still-human-wild", "sun-fall", "the-visitor", "backroom"
+        "chainfire",
+        "palm-drive",
+        "wrong-floor",
+        "fractured-mirror",
+        "outgrow",
+        "toilet-heads",
+        "bad-weather",
+        "coherence-game",
+        "still-human",
+        "still-human-wild",
+        "sun-fall",
+        "the-visitor",
+        "backroom"
       ]
     },
     {
       "id": "newsroom",
       "name": "The Newsroom",
       "plaque": "Fracture City News on one wall. The outside wire on the other. Ned reads both.",
-      "items": ["breaking-ned", "oh-no-ned"],
+      "items": [
+        "breaking-ned",
+        "oh-no-ned"
+      ],
       "wire": "/api/news"
+    },
+    {
+      "id": "library",
+      "name": "The Library",
+      "plaque": "Every public-domain book in the Project Gutenberg catalogue, searchable and readable here. Books are fetched once and kept.",
+      "items": [],
+      "starter": "/city/classics/shelf.json",
+      "search": "/api/classics/search",
+      "book": "/api/classics/book/",
+      "shelves": [
+        {
+          "name": "Science Fiction",
+          "q": "science fiction",
+          "note": "Wells to the pulp magazines. Mostly 1890s to early 1960s."
+        },
+        {
+          "name": "Fantasy",
+          "q": "fantasy fiction",
+          "note": "Dunsany, MacDonald, Morris, Baum and the lost worlds."
+        },
+        {
+          "name": "Horror and the Gothic",
+          "q": "horror tales",
+          "note": "Things in the dark, written before the lights came on."
+        },
+        {
+          "name": "Ghost Stories",
+          "q": "ghost stories",
+          "note": "M. R. James country."
+        },
+        {
+          "name": "Detective and Mystery",
+          "q": "detective mystery stories",
+          "note": "Holmes, Poirot's ancestors, locked rooms."
+        },
+        {
+          "name": "Adventure",
+          "q": "adventure stories",
+          "note": "Islands, jungles, the edge of the map."
+        },
+        {
+          "name": "Philosophy",
+          "q": "philosophy",
+          "note": "The arguments the city keeps having."
+        },
+        {
+          "name": "Poetry",
+          "q": "poetry",
+          "note": "Verse, from the epics forward."
+        },
+        {
+          "name": "Myth and Legend",
+          "q": "mythology",
+          "note": "The source code."
+        }
+      ],
+      "retellings": {
+        "name": "New Hands, Old Worlds",
+        "note": "The original fan fiction. Writers taking shared worlds and telling them again, all in the public domain.",
+        "shelves": [
+          {
+            "name": "Arthurian retellings",
+            "q": "arthurian romances"
+          },
+          {
+            "name": "Robin Hood retellings",
+            "q": "robin hood"
+          },
+          {
+            "name": "Greek myths retold",
+            "q": "mythology greek"
+          },
+          {
+            "name": "The Land of Oz",
+            "q": "oz imaginary"
+          }
+        ]
+      },
+      "open": {
+        "name": "Open Shelf",
+        "note": "Modern writers who chose to give their books away. Hosted by Project Gutenberg under the author's license. Free to read; not for resale.",
+        "shelves": [
+          {
+            "name": "Cory Doctorow",
+            "q": "cory doctorow"
+          }
+        ]
+      }
     },
     {
       "id": "stacks",
       "name": "The Stacks",
       "plaque": "The written work of Ex Avner. Read the openings here. Play the first chapter.",
-      "items": ["light-bearer"],
+      "items": [
+        "light-bearer"
+      ],
       "placards": [
-        {"title": "FractureCore", "text": "The three Fractured Mirror manuscripts, made answerable by a local retrieval model. Runs only on the Present Palm desktop."},
-        {"title": "The Drift Lexicon", "text": "A source-audited study of hamartia-adjacent words. In preparation for the Stacks."}
+        {
+          "title": "FractureCore",
+          "text": "The three Fractured Mirror manuscripts, made answerable by a local retrieval model. Runs only on the Present Palm desktop."
+        },
+        {
+          "title": "The Drift Lexicon",
+          "text": "A source-audited study of hamartia-adjacent words. In preparation for the Stacks."
+        }
       ]
     },
     {
       "id": "school",
       "name": "The School",
       "plaque": "Free College. Free, open-book, non-accredited. Coursework is graded by the city and saved to your account when you sign in.",
-      "items": ["coherence-assessment"],
+      "items": [
+        "coherence-assessment"
+      ],
       "courses": [
-        {"id": "thinking-101", "status": "open", "href": "/city/?college"},
-        {"id": "tot-101", "title": "Triadic Orientation: The Framework", "status": "preparing", "text": "Depth, breadth and obligation. The three axes, the zones and the stamps, taught from the source."},
-        {"id": "hard-books-101", "title": "How to Read a Hard Book", "status": "preparing", "text": "Structure before sentences. Reading for the argument, the terms and the turn."},
-        {"id": "writing-101", "title": "Writing Clearly", "status": "preparing", "text": "One claim per sentence. Cutting until the reader can follow without you."},
-        {"id": "logic-101", "title": "Logic and Fallacies", "status": "preparing", "text": "Validity, soundness and the named failures, explained instead of collected."}
+        {
+          "id": "thinking-101",
+          "status": "open",
+          "href": "/city/?college"
+        },
+        {
+          "id": "tot-101",
+          "title": "Triadic Orientation: The Framework",
+          "status": "preparing",
+          "text": "Depth, breadth and obligation. The three axes, the zones and the stamps, taught from the source."
+        },
+        {
+          "id": "hard-books-101",
+          "title": "How to Read a Hard Book",
+          "status": "preparing",
+          "text": "Structure before sentences. Reading for the argument, the terms and the turn."
+        },
+        {
+          "id": "writing-101",
+          "title": "Writing Clearly",
+          "status": "preparing",
+          "text": "One claim per sentence. Cutting until the reader can follow without you."
+        },
+        {
+          "id": "logic-101",
+          "title": "Logic and Fallacies",
+          "status": "preparing",
+          "text": "Validity, soundness and the named failures, explained instead of collected."
+        }
       ]
     }
   ],
-  "offline": ["palm-image-studio", "palm-video-studio", "fracture-core"],
-  "excluded_tools": ["character-forge", "character-library", "episode-generator", "episode-stitcher", "scene-composer", "profile-library", "essays", "works", "fracture-city-signal"]
+  "offline": [
+    "palm-image-studio",
+    "palm-video-studio",
+    "fracture-core"
+  ],
+  "excluded_tools": [
+    "character-forge",
+    "character-library",
+    "episode-generator",
+    "episode-stitcher",
+    "scene-composer",
+    "profile-library",
+    "essays",
+    "works",
+    "fracture-city-signal"
+  ]
 }

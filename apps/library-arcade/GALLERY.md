@@ -1,4 +1,4 @@
-# The Library Arcade · 0.1.0 · 13 December 2026
+# The Library Arcade · 0.2.0 · 16 December 2026
 
 The web front door. Served at `/` by `server/server.cjs`. The old districts page moved to `/join`.
 
@@ -8,12 +8,21 @@ The web front door. Served at `/` by `server/server.cjs`. The old districts page
 - `index.html`, `gallery.css`, `gallery.js`: the page. Absolute `/apps/...` paths, so it runs only from the server, not inside the Present Palm shell.
 - `apps/fracture-city-game/gallery-link.js`: `/city/?college` opens Free College once the city is ready.
 
+## The Library (0.2.0)
+- Tab `#library`. Search `#library/search/<terms>`, reader `#library/book/<id>/<chapter>`.
+- Uses the city's existing Gutenberg pipeline: `/api/classics/search`, `/api/classics/book/<id>`, and the bundled starter shelf at `/city/classics/shelf.json`.
+- Genre, retelling and open shelves are search queries in `wings.json`, filled lazily as they scroll into view. Edit a shelf by changing its `q`.
+- Reading position per book is kept in localStorage and shown as "Keep reading" in the Lobby.
+- The first search on a cold server waits for Gutenberg's catalogue file (tens of MB). Later searches are instant.
+
 ## Adding a cabinet
 1. Add the slug to a wing in `wings.json`.
 2. Add the slug to the `/apps/` allowlist regex in `server/server.cjs`. The build script warns when you forget.
 3. Rerun the build script.
 
 ## Open items
+- Fan fiction is "New Hands, Old Worlds": public-domain retellings only. A community shelf for residents' own fiction is not built; it needs moderation.
+- Open Shelf holds only CC works Gutenberg itself carries (Doctorow). Other CC novels (Watts' Blindsight, BY-NC-SA) are not hosted.
 - `book.buy_url` is empty. The buy button stays hidden until the Gumroad link goes in.
 - The full book is still public at `/apps/works/data/book.json`, because the city's Common Ground library reads it there. Excerpts in the Stacks mean nothing while that stays open.
 - The School lists four courses as in preparation. Building them needs the course registry described in `HANDOFF-2026-11-13.md`.

@@ -7,6 +7,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WINGS=[
  {id:'arcade',glyph:'◈',line:'Cabinets you can play now'},
+ {id:'library',glyph:'▤',line:'Seventy thousand books, searchable'},
  {id:'stacks',glyph:'❦',line:'The book, read in the building'},
  {id:'school',glyph:'△',line:'Free College, graded by the city'},
  {id:'newsroom',glyph:'◉',line:'FCN and the outside wire'}];
@@ -36,6 +37,7 @@ function lobby(){
  ${h?`<section class="headline"><div class="screen">${h.icon?`<img src="${esc(h.icon)}" alt="">`:''}</div><div><span class="eyebrow">Headline exhibit · v${esc(h.version)}</span><h2>${esc(h.name)}</h2><p>${esc(h.blurb)}</p><div class="row"><a class="btn solid" href="${esc(h.href)}">${esc(h.label)}</a><a class="btn" href="${esc(h.join_href)}">${esc(h.join_label)}</a></div></div></section>`:''}
  ${divider('The wings')}
  <nav class="wings" aria-label="Wings of the building">${doors}</nav>
+ ${recentRow()}
  ${divider('Your library card')}
  <section class="libcard"><div class="seal">${esc(rank(c)[0])}<small>${esc(rank(c))}</small></div><div><b>Library card of this device.</b><div class="stamps">${stamps}</div><span class="empty">${plays} cabinet${plays===1?'':'s'} played · ${reads} reading${reads===1?'':'s'} finished. Visit every wing, play, and read to move from Visitor to Keeper.</span></div></section>`}
 
@@ -86,14 +88,60 @@ $('#radio-next').onclick=()=>{if(!tracks.length)return;radioLoad(ti+1);au.play()
 au.onended=()=>{radioLoad(ti+1);au.play().catch(()=>{})};
 fetch('/media/music/playlist.json').then(r=>r.ok?r.json():null).then(p=>{tracks=(p?.tracks||[]).filter(t=>/^\d{2}\.mp3$/.test(t.file));if(tracks.length)$('#radio').hidden=false}).catch(()=>{});
 
+/* ◆ The Library: the whole Gutenberg catalogue through the city's own API.
+   Routes: #library, #library/search/<terms>, #library/book/<id>[/<chapter>] */
+const LIB={shelf:null,cache:{},pos:'fc-library-pos-v1'};
+try{LIB.cache=JSON.parse(sessionStorage.getItem('fc-library-search-v1')||'{}')}catch{}
+async function libSearch(q){q=String(q).trim().slice(0,120);if(LIB.cache[q])return LIB.cache[q];
+ const r=await fetch(wing('library').search+'?q='+encodeURIComponent(q)+'&lang=en',{credentials:'same-origin'});
+ if(!r.ok)throw Error(r.status===429?'The library is busy. Wait a minute and try again.':'The catalogue did not answer.');
+ const d=await r.json();if(!d.ready)throw Error(d.error||'The full catalogue is still loading. Try again shortly.');
+ LIB.cache[q]=d;try{sessionStorage.setItem('fc-library-search-v1',JSON.stringify(LIB.cache))}catch{}return d}
+const spine=(b,i)=>{const hue=(b.id*47)%360;return `<a class="spine" href="#library/book/${+b.id}" style="--h:${hue}"><b>${esc(b.title)}</b><span>${esc(b.author||'Anonymous')}</span></a>`};
+function shelfRow(s,key){return `<section class="lshelf"><div class="lshelf-head"><h3>${esc(s.name)}</h3>${s.note?`<span>${esc(s.note)}</span>`:''}${s.q?`<a href="#library/search/${encodeURIComponent(s.q)}">See all</a>`:''}</div><div class="spines" data-shelf="${esc(key)}" data-q="${esc(s.q||'')}">${s.books?s.books.map(spine).join(''):'<span class="empty">Pulling books…</span>'}</div></section>`}
+function libraryRoom(sub){const w=wing('library');
+ if(sub[0]==='book'&&sub[1])return `<div id="reader-room"><p class="loading">◆ Fetching the book ◆</p></div>`;
+ const q=sub[0]==='search'?decodeURIComponent(sub.slice(1).join('/')):'';
+ const form=`<form class="lsearch" role="search" id="lsearch"><input type="search" name="q" value="${esc(q)}" placeholder="Search seventy thousand books by title, author or subject" aria-label="Search the library" autocomplete="off"><button class="btn solid">Search</button></form>`;
+ if(q)return head(w)+form+`<div id="lresults"><p class="empty">Searching…</p></div>`;
+ const g=(list,pre)=>list.map((s,i)=>shelfRow(s,pre+i)).join('');
+ return head(w)+form
+  +divider('The starter shelf')+'<p class="lnote">Bundled with the city. Opens instantly.</p><div id="starter"><p class="empty">Loading…</p></div>'
+  +divider('By genre')+g(w.shelves,'g')
+  +divider(w.retellings.name)+`<p class="lnote">${esc(w.retellings.note)}</p>`+g(w.retellings.shelves,'r')
+  +divider(w.open.name)+`<p class="lnote">${esc(w.open.note)}</p>`+g(w.open.shelves,'o')}
+async function libraryAfter(sub){const w=wing('library'),f=$('#lsearch');
+ if(f)f.onsubmit=e=>{e.preventDefault();const v=f.q.value.trim();if(v)location.hash='#library/search/'+encodeURIComponent(v)};
+ if(sub[0]==='book')return readBook(+sub[1],+(sub[2]||0)||null);
+ if(sub[0]==='search'){const el=$('#lresults');try{const d=await libSearch(decodeURIComponent(sub.slice(1).join('/')));el.innerHTML=d.results.length?`<p class="lnote">${d.total.toLocaleString()} match${d.total===1?'':'es'}${d.total>d.results.length?', showing the first '+d.results.length:''}.</p><div class="spines wrap">${d.results.map(spine).join('')}</div>`:'<p class="empty">Nothing on the shelves by that name. Try an author or a single word.</p>'}catch(e){el.innerHTML=`<p class="empty">${esc(e.message)}</p>`}return}
+ try{if(!LIB.shelf){const r=await fetch(w.starter);LIB.shelf=r.ok?await r.json():{shelves:[]}}
+  $('#starter').innerHTML=LIB.shelf.shelves.map((s,i)=>shelfRow(s,'s'+i)).join('')}catch{$('#starter').innerHTML='<p class="empty">The starter shelf is in the city build.</p>'}
+ const rows=[...document.querySelectorAll('.spines[data-q]')].filter(x=>x.dataset.q);
+ const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);const el=e.target;
+  libSearch(el.dataset.q).then(d=>{el.innerHTML=d.results.slice(0,14).map(spine).join('')||'<span class="empty">Empty shelf.</span>'}).catch(err=>{el.innerHTML=`<span class="empty">${esc(err.message)}</span>`})}},{rootMargin:'200px'});
+ rows.forEach(r=>io.observe(r))}
+function savedPos(){try{return JSON.parse(localStorage.getItem(LIB.pos)||'{}')}catch{return{}}}
+async function readBook(id,ch){const room=$('#reader-room');let b;
+ try{const r=await fetch(wing('library').book+id,{credentials:'same-origin'});b=await r.json();if(!r.ok)throw Error(b.error||'That book could not be fetched.')}
+ catch(e){room.innerHTML=`<p class="empty">${esc(e.message)} <a href="#library">Back to the Library</a></p>`;return}
+ const pos=savedPos();if(ch===null)ch=pos[id]?.ch||0;ch=Math.max(0,Math.min(b.chapters.length-1,ch));
+ pos[id]={ch,title:b.title,author:b.author,t:Date.now()};try{localStorage.setItem(LIB.pos,JSON.stringify(pos))}catch{}
+ if(ch===b.chapters.length-1)stamp('read','pg'+id);
+ const c=b.chapters[ch],nav=`<div class="rnav"><a class="btn" href="#library/book/${id}/${ch-1}" ${ch?'':'aria-disabled="true"'}>◂ Previous</a><select id="rch" aria-label="Chapter">${b.chapters.map((x,i)=>`<option value="${i}"${i===ch?' selected':''}>${esc(x.title||'Part '+(i+1))}</option>`).join('')}</select><a class="btn" href="#library/book/${id}/${ch+1}" ${ch<b.chapters.length-1?'':'aria-disabled="true"'}>Next ▸</a></div>`;
+ document.title=b.title+' · The Library Arcade';
+ room.innerHTML=`<p class="lback"><a href="#library">◂ The Library</a></p><div class="wing-head"><h1>${esc(b.title)}</h1><p>${esc(b.author||'')}${b.translator?' · translated by '+esc(b.translator):''}</p></div>${nav}<article class="reader"><h3>${esc(c.title||'')}</h3><div class="rn">${ch+1} of ${b.chapters.length}${b.words?' · '+(+b.words).toLocaleString()+' words in the book':''}</div>${c.paras.map(p=>`<p>${esc(p)}</p>`).join('')}${ch===b.chapters.length-1?'<div class="end">◆ ◆ ◆</div>':''}</article>${nav}<p class="lsource">${esc(b.rights||'Public domain in the USA.')} Source: <a href="${esc(/^https:\/\/www\.gutenberg\.org\//.test(b.source||'')?b.source:'https://www.gutenberg.org/ebooks/'+id)}" target="_blank" rel="noopener">Project Gutenberg #${id}</a>.</p>`;
+ room.querySelectorAll('#rch').forEach(s=>s.onchange=()=>{location.hash='#library/book/'+id+'/'+s.value})}
+function recentRow(){const p=savedPos(),list=Object.entries(p).sort((a,b)=>b[1].t-a[1].t).slice(0,6);if(!list.length)return'';
+ return divider('Keep reading')+`<div class="spines">${list.map(([id,v])=>`<a class="spine" href="#library/book/${+id}" style="--h:${(id*47)%360}"><b>${esc(v.title)}</b><span>${esc(v.author||'')} · ch. ${v.ch+1}</span></a>`).join('')}</div>`}
+
 /* ◆ Router */
-const ROOMS={lobby,arcade,stacks,school,newsroom};
-function render(){const id=(location.hash.slice(1)||'lobby');const room=ROOMS[id]?id:'lobby';
+const ROOMS={lobby,arcade,stacks,school,newsroom,library:()=>libraryRoom(SUB)};let SUB=[];
+function render(){const parts=(location.hash.slice(1)||'lobby').split('/'),id=parts[0];SUB=parts.slice(1);const room=ROOMS[id]?id:'lobby';
  if(room!=='lobby')stamp('wings',room);
  document.querySelectorAll('.doors a').forEach(a=>a.classList.toggle('on',a.dataset.wing===room));
  const hall=$('#hall');hall.innerHTML=ROOMS[room]();
  document.title=(room==='lobby'?'':(wing(room)?.name||'')+' · ')+'The Library Arcade · Fracture City';
- if(room==='newsroom')loadWire()}
+ if(room==='newsroom')loadWire();if(room==='library')libraryAfter(SUB)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);return}const r=e.target.closest('[data-read]');if(r)readExcerpt(+r.dataset.read)});
 addEventListener('hashchange',()=>{render();$('#hall').focus({preventScroll:true});scrollTo({top:$('.doors').offsetTop-10,behavior:'smooth'})});
 fetch(BASE+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(c=>{cat=c;render()}).catch(()=>{$('#hall').innerHTML='<p class="loading">The catalogue did not load. Run python3 _build/build-gallery.py and reload.</p>'});

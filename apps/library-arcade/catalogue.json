@@ -219,6 +219,94 @@
    ]
   },
   {
+   "id": "library",
+   "name": "The Library",
+   "plaque": "Every public-domain book in the Project Gutenberg catalogue, searchable and readable here. Books are fetched once and kept.",
+   "starter": "/city/classics/shelf.json",
+   "search": "/api/classics/search",
+   "book": "/api/classics/book/",
+   "shelves": [
+    {
+     "name": "Science Fiction",
+     "q": "science fiction",
+     "note": "Wells to the pulp magazines. Mostly 1890s to early 1960s."
+    },
+    {
+     "name": "Fantasy",
+     "q": "fantasy fiction",
+     "note": "Dunsany, MacDonald, Morris, Baum and the lost worlds."
+    },
+    {
+     "name": "Horror and the Gothic",
+     "q": "horror tales",
+     "note": "Things in the dark, written before the lights came on."
+    },
+    {
+     "name": "Ghost Stories",
+     "q": "ghost stories",
+     "note": "M. R. James country."
+    },
+    {
+     "name": "Detective and Mystery",
+     "q": "detective mystery stories",
+     "note": "Holmes, Poirot's ancestors, locked rooms."
+    },
+    {
+     "name": "Adventure",
+     "q": "adventure stories",
+     "note": "Islands, jungles, the edge of the map."
+    },
+    {
+     "name": "Philosophy",
+     "q": "philosophy",
+     "note": "The arguments the city keeps having."
+    },
+    {
+     "name": "Poetry",
+     "q": "poetry",
+     "note": "Verse, from the epics forward."
+    },
+    {
+     "name": "Myth and Legend",
+     "q": "mythology",
+     "note": "The source code."
+    }
+   ],
+   "retellings": {
+    "name": "New Hands, Old Worlds",
+    "note": "The original fan fiction. Writers taking shared worlds and telling them again, all in the public domain.",
+    "shelves": [
+     {
+      "name": "Arthurian retellings",
+      "q": "arthurian romances"
+     },
+     {
+      "name": "Robin Hood retellings",
+      "q": "robin hood"
+     },
+     {
+      "name": "Greek myths retold",
+      "q": "mythology greek"
+     },
+     {
+      "name": "The Land of Oz",
+      "q": "oz imaginary"
+     }
+    ]
+   },
+   "open": {
+    "name": "Open Shelf",
+    "note": "Modern writers who chose to give their books away. Hosted by Project Gutenberg under the author's license. Free to read; not for resale.",
+    "shelves": [
+     {
+      "name": "Cory Doctorow",
+      "q": "cory doctorow"
+     }
+    ]
+   },
+   "cards": []
+  },
+  {
    "id": "stacks",
    "name": "The Stacks",
    "plaque": "The written work of Ex Avner. Read the openings here. Play the first chapter.",
