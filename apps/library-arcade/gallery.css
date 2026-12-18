@@ -228,3 +228,10 @@ main{position:relative}
 .snowtoggle{font:inherit;font-size:13px;margin:0 10px 8px 0;padding:7px 14px;border-radius:999px;border:1px solid rgba(216,179,106,.4);background:transparent;color:var(--gold2);cursor:pointer}
 @media (max-width:820px){.holiday{grid-template-columns:1fr;padding:28px 18px 20px}.bulbs i:nth-child(n+14){display:none}}
 @media (prefers-reduced-motion:reduce){.bulbs i,.xmas .doors:after,.hol-screen img,.hol-snow{animation:none!important}}
+
+/* ◆ Merch: the one tab that leaves the building */
+.doors a.merch{color:#1a0d08;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);margin-left:8px;font-weight:bold}
+.doors a.merch:hover{color:#1a0d08;filter:brightness(1.08)}
+.doors a.merch:after{display:none}
+.doors a.merch span[aria-hidden]{margin-left:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
