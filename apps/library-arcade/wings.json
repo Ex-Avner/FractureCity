@@ -175,6 +175,22 @@
       ]
     },
     {
+      "id": "theater",
+      "name": "The Theater",
+      "plaque": "Films from Avner Media, shown in the building. House lights go down when the curtain opens.",
+      "items": [],
+      "premiere": {
+        "title": "STILL",
+        "kicker": "Premiere screening",
+        "credits": "",
+        "logline": "",
+        "runtime": "6 min",
+        "src": "/apps/library-arcade/theater/still.mp4",
+        "poster": "/apps/library-arcade/theater/still-poster.jpg",
+        "ratio": "1920 / 816"
+      }
+    },
+    {
       "id": "school",
       "name": "The School",
       "plaque": "Free College. Free, open-book, non-accredited. Coursework is graded by the city and saved to your account when you sign in.",

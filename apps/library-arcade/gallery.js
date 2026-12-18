@@ -9,6 +9,7 @@ const WINGS=[
  {id:'arcade',glyph:'◈',line:'Cabinets you can play now'},
  {id:'library',glyph:'▤',line:'Seventy thousand books, searchable'},
  {id:'stacks',glyph:'❦',line:'The book, read in the building'},
+ {id:'theater',glyph:'◐',line:'Now showing: the premiere'},
  {id:'school',glyph:'△',line:'Free College, graded by the city'},
  {id:'newsroom',glyph:'◉',line:'The world, then FCN'},
  {id:'goodnews',glyph:'☀',line:'Only things that went right'}];
@@ -188,14 +189,26 @@ function seasonSetup(){if(!inSeason())return;document.body.classList.add('xmas')
  b.onclick=()=>{snowOn=!snowOn;try{localStorage.setItem('fc-snow',snowOn?'on':'off')}catch{}lab();snowOn?snowStart():snowStop()};
  $('.foot').prepend(b);snowStart()}
 
+/* ◆ The Theater: one premiere screen with curtains. House lights dim while the film plays. */
+function theater(){const w=wing('theater'),f=w.premiere;
+ return head(w)+`<section class="theater"><div class="marquee-sign"><span>${esc(f.kicker)}</span><b>${esc(f.title)}</b>${f.runtime?`<em>${esc(f.runtime)}</em>`:''}</div>
+ <div class="screen-wrap" style="--ratio:${esc(f.ratio||'16 / 9')}"><video id="film" preload="metadata" playsinline controls poster="${esc(f.poster)}" src="${esc(f.src)}"></video>
+ <div class="curtain left" aria-hidden="true"></div><div class="curtain right" aria-hidden="true"></div>
+ <button class="raise" id="raise" type="button"><span>▶</span>Raise the curtain</button></div>
+ <div class="program">${f.credits?`<p class="credits">${esc(f.credits)}</p>`:''}${f.logline?`<p>${esc(f.logline)}</p>`:''}<p class="lnote" style="margin:0">Best with sound. Full screen is in the player's corner.</p></div></section>`}
+function theaterAfter(){const v=$('#film'),b=$('#raise'),wrap=document.querySelector('.screen-wrap');if(!v)return;
+ const lights=on=>document.body.classList.toggle('lights-down',on);
+ b.onclick=()=>{wrap.classList.add('open');b.hidden=true;radioPause();snowStop();stamp('read','film:'+wing('theater').premiere.title);v.play().catch(()=>{})};
+ v.addEventListener('play',()=>{wrap.classList.add('open');b.hidden=true;lights(true)});
+ v.addEventListener('pause',()=>lights(false));v.addEventListener('ended',()=>{lights(false);wrap.classList.remove('open');b.hidden=false;b.lastChild.textContent='Watch again'});}
 /* ◆ Router */
-const ROOMS={lobby,arcade,stacks,school,newsroom,goodnews,library:()=>libraryRoom(SUB)};let SUB=[];
+const ROOMS={lobby,arcade,stacks,theater,school,newsroom,goodnews,library:()=>libraryRoom(SUB)};let SUB=[];
 function render(){const parts=(location.hash.slice(1)||'lobby').split('/'),id=parts[0];SUB=parts.slice(1);const room=ROOMS[id]?id:'lobby';
  if(room!=='lobby')stamp('wings',room);
  document.querySelectorAll('.doors a').forEach(a=>a.classList.toggle('on',a.dataset.wing===room));
  const hall=$('#hall');hall.innerHTML=ROOMS[room]();
  document.title=(room==='lobby'?'':(wing(room)?.name||'')+' · ')+'The Library Arcade · Fracture City';
- holidayBest(); if(room==='newsroom')loadNews();if(room==='goodnews')loadGood();if(room==='library')libraryAfter(SUB)}
+ holidayBest(); if(room==='theater')theaterAfter(); else document.body.classList.remove('lights-down'); if(room==='newsroom')loadNews();if(room==='goodnews')loadGood();if(room==='library')libraryAfter(SUB)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);return}const r=e.target.closest('[data-read]');if(r)readExcerpt(+r.dataset.read)});
 addEventListener('hashchange',()=>{render();$('#hall').focus({preventScroll:true});const top=$('#hall').offsetTop-70;if(scrollY>top)scrollTo({top,behavior:'smooth'})});
 fetch(BASE+'catalogue.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(c=>{cat=c;seasonSetup();render()}).catch(()=>{$('#hall').innerHTML='<p class="loading">The catalogue did not load. Run python3 _build/build-gallery.py and reload.</p>'});

@@ -235,3 +235,28 @@ main{position:relative}
 .doors a.merch:after{display:none}
 .doors a.merch span[aria-hidden]{margin-left:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ◆ The Theater */
+.theater{max-width:1100px;margin:0 auto}
+.marquee-sign{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 22px;padding:14px 40px 12px;width:max-content;max-width:100%;border:2px solid var(--gold);border-radius:14px 14px 4px 4px;background:#1a0b1e;
+ box-shadow:0 0 0 6px #1a0b1e,0 0 0 7px rgba(216,179,106,.5),0 0 40px rgba(255,200,110,.25);
+ background-image:radial-gradient(circle,#ffe3a0 0 2.5px,transparent 3px);background-size:22px 22px;background-position:-6px -6px}
+.marquee-sign span{font:12px/1 Georgia,serif;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);background:#1a0b1e;padding:4px 10px}
+.marquee-sign b{font-weight:normal;font-size:clamp(40px,7vw,78px);line-height:1;letter-spacing:.22em;color:#fff3d6;text-shadow:0 0 18px rgba(255,210,130,.7);background:#1a0b1e;padding:2px 18px}
+.marquee-sign em{font-style:normal;font-size:13px;letter-spacing:.2em;color:var(--mute);background:#1a0b1e;padding:2px 10px}
+.screen-wrap{position:relative;aspect-ratio:var(--ratio);background:#000;border:10px solid #120612;outline:1px solid rgba(216,179,106,.4);box-shadow:0 30px 80px rgba(0,0,0,.7);overflow:hidden}
+.screen-wrap video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:2;transition:transform 1.6s cubic-bezier(.7,0,.25,1);
+ background:repeating-linear-gradient(90deg,#5e0d1c 0 18px,#7a1426 18px 30px,#4a0915 30px 44px),#5e0d1c;box-shadow:inset 0 -40px 60px rgba(0,0,0,.5)}
+.curtain:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,#a8803c 6px 12px)}
+.curtain.left{left:0}.curtain.right{right:0}
+.screen-wrap.open .curtain.left{transform:translateX(-102%)}.screen-wrap.open .curtain.right{transform:translateX(102%)}
+.raise{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 30px;border:1px solid var(--gold);border-radius:6px;background:rgba(20,6,14,.82);color:var(--gold2);font:15px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.raise span{font-size:34px;letter-spacing:0}
+.raise:hover{background:rgba(60,14,30,.9)}
+.program{text-align:center;margin-top:18px}
+.program .credits{color:var(--gold2);letter-spacing:.12em}
+body.lights-down .facade,body.lights-down .doors,body.lights-down .foot,body.lights-down .wing-head,body.lights-down .marquee-sign,body.lights-down .program{opacity:.12;transition:opacity 1.2s}
+body .facade,body .doors,body .foot{transition:opacity 1.2s}
+body.lights-down .snowfall{display:none}
+@media (prefers-reduced-motion:reduce){.curtain{transition:none}}
+.raise[hidden]{display:none}

@@ -41,3 +41,9 @@ The web front door. Served at `/` by `server/server.cjs`. The old districts page
 - Fixed from the original upload: Google Fonts removed (blocked by the server CSP), roundRect fallback for iOS under 16, neon signs cached per state instead of glowing per letter per frame, Space no longer double-starts a run, pause hides input properly.
 - Added: five districts with their own skies and a bonus per district, a sack that fills from presents and empties down chimneys, star shield, hot cocoa slow time, milk and cookies extra life, three random missions per run, local top five.
 - `wings.json` `seasonal` block: from `12-01` to `01-06` the site gets snowfall, tab lights, a greeting and a Holiday cabinet at the top of the Lobby and Arcade. Outside those dates nothing shows. `?season=xmas` forces it, `?season=off` hides it. Visitors can switch snow off; the choice is saved on the device.
+
+## 0.5.0 · The Theater and Merch
+- `#theater`: premiere screen with curtains and house lights. Config is the `premiere` block of the theater wing in `wings.json` (title, kicker, credits, logline, runtime, src, poster, aspect ratio).
+- `theater/still.mp4`: STILL, letterbox bars cropped (1920x816), H.264 two-pass at about 2 Mb/s, faststart. 93 MB from a 403 MB master. Under GitHub's 100 MB file limit, so a future film this long must be encoded the same way or hosted elsewhere.
+- `server/server.cjs` now serves `.mp4` under `/apps/` with byte-range requests (Safari and phones need them). Range parsing covers `a-b`, `a-` and `-n`; bad ranges get 416.
+- Merch tab in the nav links to https://ex-avner-shop.fourthwall.com/ in a new tab.
